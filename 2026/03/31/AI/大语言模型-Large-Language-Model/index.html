@@ -1,0 +1,4118 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head hexo-theme='https://github.com/volantis-x/hexo-theme-volantis/#6.0.0-alpha.1'>
+  <meta name="generator" content="Hexo 7.3.0">
+  <meta name="Volantis" content="6.0.0-alpha.1">
+  <meta charset="utf-8">
+  <meta name="google-site-verification" content="62GZuQzI8vKz1vqtq9cAt9WNIDJQQ-v_-hBV6ghqPT4" />    
+  <!-- 上面这行是给谷歌验证的 -->
+   
+  <!-- SEO相关 -->
+  
+  <link rel="canonical" href="https://archerui.github.io/2026/03/31/ai/大语言模型-large-language-model/"/>
+  <!-- 渲染优化 -->
+    <meta http-equiv='x-dns-prefetch-control' content='on' />
+      <link rel='dns-prefetch' href='https://unpkg.com'>
+      <link rel="preconnect" href="https://unpkg.com" crossorigin>
+      <link rel='dns-prefetch' href='https://cdn.bootcdn.net'>
+      <link rel="preconnect" href="https://cdn.bootcdn.net" crossorigin>
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta http-equiv="Content-Security-Policy" content=" default-src 'self' https:; block-all-mixed-content; base-uri 'self' https:; form-action 'self' https:; worker-src 'self' https:; connect-src 'self' https: *; img-src 'self' data: https: *; media-src 'self' https: *; font-src 'self' data: https: *; frame-src 'self' https: *; manifest-src 'self' https: *; child-src https:; script-src 'self' https: 'unsafe-inline' *; style-src 'self' https: 'unsafe-inline' *; ">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <meta content="black-translucent" name="apple-mobile-web-app-status-bar-style">
+  <meta content="telephone=no" name="format-detection">
+  <!-- import head_begin begin -->
+  <!-- import head_begin end -->
+  <!-- Custom Files headBegin begin-->
+  
+  <!-- Custom Files headBegin end-->
+    <link rel="shortcut icon" type='image/x-icon' href="/%E7%90%83%E9%9C%9C_%E5%8D%A1%E9%80%9A.png">
+  <link rel="preload" href="/css/style.css" as="style">
+  <link rel="preload" href="https://unpkg.com/volantis-static@0.0.1660614606622/media/fonts/VarelaRound/VarelaRound-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+<link rel="preload" href="https://unpkg.com/volantis-static@0.0.1660614606622/media/fonts/UbuntuMono/UbuntuMono-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+
+  <!-- feed -->
+  <!-- 页面元数据 -->
+  <title>大语言模型 Large Language Model - Hexo</title>
+  <meta name="keywords" content="大语言模型,Large Language Model,null">
+  <meta desc name="description" content="大语言模型相关笔记 - null - Hexo">
+  
+<meta property="og:type" content="article">
+<meta property="og:title" content="大语言模型 Large Language Model">
+<meta property="og:url" content="https://archerui.github.io/2026/03/31/AI/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B-Large-Language-Model/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="大语言模型相关笔记">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+<meta property="article:published_time" content="2026-03-30T22:45:46.000Z">
+<meta property="article:modified_time" content="2026-12-18T19:26:21.370Z">
+<meta property="article:tag" content="大语言模型">
+<meta property="article:tag" content="Large Language Model">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+  <style>
+    /* 首屏样式 */
+    #safearea {
+  display: none;
+}
+:root {
+  --color-site-body: #f4f4f4;
+  --color-site-bg: #f4f4f4;
+  --color-site-inner: #fff;
+  --color-site-footer: #666;
+  --color-card: #fff;
+  --color-text: #444;
+  --color-block: #f6f6f6;
+  --color-inlinecode: #c74f00;
+  --color-codeblock: #fff7ea;
+  --color-h1: #3a3a3a;
+  --color-h2: #3a3a3a;
+  --color-h3: #333;
+  --color-h4: #444;
+  --color-h5: #555;
+  --color-h6: #666;
+  --color-p: #444;
+  --color-list: #666;
+  --color-list-hl: #30ad91;
+  --color-meta: #888;
+  --color-read-bkg: #e0d8c8;
+  --color-read-post: #f8f1e2;
+  --color-copyright-bkg: #f5f5f5;
+}
+* {
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  outline: none;
+  margin: 0;
+  padding: 0;
+}
+*::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+*::-webkit-scrollbar-track-piece {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #3dd9b6;
+  cursor: pointer;
+  border-radius: 2px;
+  -webkit-border-radius: 2px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #ff5722;
+}
+html {
+  color: var(--color-text);
+  width: 100%;
+  height: 100%;
+  font-family: UbuntuMono, "Varela Round", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, Menlo, Monaco, monospace, sans-serif;
+  font-size: 16px;
+}
+html >::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+html >::-webkit-scrollbar-track-piece {
+  background: transparent;
+}
+html >::-webkit-scrollbar-thumb {
+  background: #3dd9b6;
+  cursor: pointer;
+  border-radius: 2px;
+  -webkit-border-radius: 2px;
+}
+html >::-webkit-scrollbar-thumb:hover {
+  background: #ff5722;
+}
+body {
+  background-color: var(--color-site-body);
+  text-rendering: optimizelegibility;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+body.modal-active {
+  overflow: hidden;
+}
+@media screen and (max-width: 680px) {
+  body.modal-active {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+}
+a {
+  color: #2092ec;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.28s ease;
+  -webkit-transition: all 0.28s ease;
+  -khtml-transition: all 0.28s ease;
+  -moz-transition: all 0.28s ease;
+  -o-transition: all 0.28s ease;
+  -ms-transition: all 0.28s ease;
+}
+a:hover {
+  color: #ff5722;
+}
+a:active,
+a:hover {
+  outline: 0;
+}
+ul,
+ol {
+  padding-left: 0;
+}
+ul li,
+ol li {
+  list-style: none;
+}
+header {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: block;
+}
+img {
+  border: 0;
+  background: none;
+  max-width: 100%;
+}
+svg:not(:root) {
+  overflow: hidden;
+}
+hr {
+  -moz-box-sizing: content-box;
+  box-sizing: content-box;
+  -webkit-box-sizing: content-box;
+  -moz-box-sizing: content-box;
+  height: 0;
+  border: 0;
+  border-radius: 1px;
+  -webkit-border-radius: 1px;
+  border-bottom: 1px solid rgba(68,68,68,0.1);
+}
+button,
+input {
+  color: inherit;
+  font: inherit;
+  margin: 0;
+}
+button {
+  overflow: visible;
+  text-transform: none;
+  -webkit-appearance: button;
+  cursor: pointer;
+}
+@supports (backdrop-filter: blur(20px)) {
+  .blur {
+    background: rgba(255,255,255,0.9) !important;
+    backdrop-filter: saturate(200%) blur(20px);
+  }
+}
+.shadow {
+  box-shadow: 0 1px 2px 0px rgba(0,0,0,0.1);
+  -webkit-box-shadow: 0 1px 2px 0px rgba(0,0,0,0.1);
+}
+.shadow.floatable {
+  transition: all 0.28s ease;
+  -webkit-transition: all 0.28s ease;
+  -khtml-transition: all 0.28s ease;
+  -moz-transition: all 0.28s ease;
+  -o-transition: all 0.28s ease;
+  -ms-transition: all 0.28s ease;
+}
+.shadow.floatable:hover {
+  box-shadow: 0 2px 4px 0px rgba(0,0,0,0.1), 0 4px 8px 0px rgba(0,0,0,0.1), 0 8px 16px 0px rgba(0,0,0,0.1);
+  -webkit-box-shadow: 0 2px 4px 0px rgba(0,0,0,0.1), 0 4px 8px 0px rgba(0,0,0,0.1), 0 8px 16px 0px rgba(0,0,0,0.1);
+}
+#l_cover {
+  min-height: 64px;
+}
+.cover-wrapper {
+  top: 0;
+  left: 0;
+  max-width: 100%;
+  height: 100vh;
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: -ms-flexbox /* TWEENER - IE 10 */;
+  display: -webkit-flex /* NEW - Chrome */;
+  display: flex /* NEW, Spec - Opera 12.1, Firefox 20+ */;
+  display: flex;
+  flex-wrap: nowrap;
+  -webkit-flex-wrap: nowrap;
+  -khtml-flex-wrap: nowrap;
+  -moz-flex-wrap: nowrap;
+  -o-flex-wrap: nowrap;
+  -ms-flex-wrap: nowrap;
+  -webkit-box-direction: normal;
+  -moz-box-direction: normal;
+  -webkit-box-orient: vertical;
+  -moz-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  align-content: center;
+  color: var(--color-site-inner);
+  padding: 0 16px;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: -100px;
+}
+.cover-wrapper .cover-body {
+  z-index: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.cover-wrapper#full {
+  height: calc(100vh + 100px);
+  padding-bottom: 100px;
+}
+.cover-wrapper#half {
+  max-height: 640px;
+  min-height: 400px;
+  height: calc(36vh - 64px + 200px);
+}
+.cover-wrapper #scroll-down {
+  width: 100%;
+  height: 64px;
+  position: absolute;
+  bottom: 100px;
+  text-align: center;
+  cursor: pointer;
+}
+.cover-wrapper #scroll-down .scroll-down-effects {
+  color: #fff;
+  font-size: 24px;
+  line-height: 64px;
+  position: absolute;
+  width: 24px;
+  left: calc(50% - 12px);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  animation: scroll-down-effect 1.5s infinite;
+  -webkit-animation: scroll-down-effect 1.5s infinite;
+  -khtml-animation: scroll-down-effect 1.5s infinite;
+  -moz-animation: scroll-down-effect 1.5s infinite;
+  -o-animation: scroll-down-effect 1.5s infinite;
+  -ms-animation: scroll-down-effect 1.5s infinite;
+}
+@-moz-keyframes scroll-down-effect {
+  0% {
+    top: 0;
+    opacity: 1;
+    -webkit-opacity: 1;
+    -moz-opacity: 1;
+  }
+  50% {
+    top: -16px;
+    opacity: 0.4;
+    -webkit-opacity: 0.4;
+    -moz-opacity: 0.4;
+  }
+  100% {
+    top: 0;
+    opacity: 1;
+    -webkit-opacity: 1;
+    -moz-opacity: 1;
+  }
+}
+@-webkit-keyframes scroll-down-effect {
+  0% {
+    top: 0;
+    opacity: 1;
+    -webkit-opacity: 1;
+    -moz-opacity: 1;
+  }
+  50% {
+    top: -16px;
+    opacity: 0.4;
+    -webkit-opacity: 0.4;
+    -moz-opacity: 0.4;
+  }
+  100% {
+    top: 0;
+    opacity: 1;
+    -webkit-opacity: 1;
+    -moz-opacity: 1;
+  }
+}
+@-o-keyframes scroll-down-effect {
+  0% {
+    top: 0;
+    opacity: 1;
+    -webkit-opacity: 1;
+    -moz-opacity: 1;
+  }
+  50% {
+    top: -16px;
+    opacity: 0.4;
+    -webkit-opacity: 0.4;
+    -moz-opacity: 0.4;
+  }
+  100% {
+    top: 0;
+    opacity: 1;
+    -webkit-opacity: 1;
+    -moz-opacity: 1;
+  }
+}
+@keyframes scroll-down-effect {
+  0% {
+    top: 0;
+    opacity: 1;
+    -webkit-opacity: 1;
+    -moz-opacity: 1;
+  }
+  50% {
+    top: -16px;
+    opacity: 0.4;
+    -webkit-opacity: 0.4;
+    -moz-opacity: 0.4;
+  }
+  100% {
+    top: 0;
+    opacity: 1;
+    -webkit-opacity: 1;
+    -moz-opacity: 1;
+  }
+}
+.cover-wrapper .cover-body {
+  margin-top: 64px;
+  margin-bottom: 100px;
+}
+.cover-wrapper .cover-body,
+.cover-wrapper .cover-body .top,
+.cover-wrapper .cover-body .bottom {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: -ms-flexbox /* TWEENER - IE 10 */;
+  display: -webkit-flex /* NEW - Chrome */;
+  display: flex /* NEW, Spec - Opera 12.1, Firefox 20+ */;
+  display: flex;
+  -webkit-box-direction: normal;
+  -moz-box-direction: normal;
+  -webkit-box-orient: vertical;
+  -moz-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  -webkit-justify-content: center;
+  -khtml-justify-content: center;
+  -moz-justify-content: center;
+  -o-justify-content: center;
+  -ms-justify-content: center;
+  max-width: 100%;
+}
+.cover-wrapper .cover-body .bottom {
+  margin-top: 32px;
+}
+.cover-wrapper .cover-body .title {
+  font-family: "Varela Round", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, Helvetica, monospace;
+  font-size: 3.125rem;
+  line-height: 1.2;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.cover-wrapper .cover-body .subtitle {
+  font-size: 20px;
+}
+.cover-wrapper .cover-body .logo {
+  max-height: 120px;
+  max-width: calc(100% - 4 * 16px);
+}
+@media screen and (min-height: 1024px) {
+  .cover-wrapper .cover-body .title {
+    font-size: 3rem;
+  }
+  .cover-wrapper .cover-body .subtitle {
+    font-size: 1.05rem;
+  }
+  .cover-wrapper .cover-body .logo {
+    max-height: 150px;
+  }
+}
+.cover-wrapper .cover-body .m_search {
+  position: relative;
+  max-width: calc(100% - 16px);
+  width: 320px;
+  vertical-align: middle;
+}
+.cover-wrapper .cover-body .m_search .form {
+  position: relative;
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: block;
+  width: 100%;
+}
+.cover-wrapper .cover-body .m_search .icon,
+.cover-wrapper .cover-body .m_search .input {
+  transition: all 0.28s ease;
+  -webkit-transition: all 0.28s ease;
+  -khtml-transition: all 0.28s ease;
+  -moz-transition: all 0.28s ease;
+  -o-transition: all 0.28s ease;
+  -ms-transition: all 0.28s ease;
+}
+.cover-wrapper .cover-body .m_search .icon {
+  position: absolute;
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: block;
+  line-height: 2.5rem;
+  width: 32px;
+  top: 0;
+  left: 5px;
+  color: rgba(68,68,68,0.75);
+}
+.cover-wrapper .cover-body .m_search .input {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: block;
+  height: 2.5rem;
+  width: 100%;
+  box-shadow: none;
+  -webkit-box-shadow: none;
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  font-size: 0.875rem;
+  -webkit-appearance: none;
+  padding-left: 36px;
+  border-radius: 1.4rem;
+  -webkit-border-radius: 1.4rem;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+  border: none;
+  color: var(--color-text);
+}
+@media screen and (max-width: 500px) {
+  .cover-wrapper .cover-body .m_search .input {
+    padding-left: 36px;
+  }
+}
+.cover-wrapper .cover-body .m_search .input:hover {
+  background: rgba(255,255,255,0.8);
+}
+.cover-wrapper .cover-body .m_search .input:focus {
+  background: #fff;
+}
+.cover-wrapper .list-h {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: -ms-flexbox /* TWEENER - IE 10 */;
+  display: -webkit-flex /* NEW - Chrome */;
+  display: flex /* NEW, Spec - Opera 12.1, Firefox 20+ */;
+  display: flex;
+  -webkit-box-direction: normal;
+  -moz-box-direction: normal;
+  -webkit-box-orient: horizontal;
+  -moz-box-orient: horizontal;
+  -webkit-flex-direction: row;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  flex-wrap: wrap;
+  -webkit-flex-wrap: wrap;
+  -khtml-flex-wrap: wrap;
+  -moz-flex-wrap: wrap;
+  -o-flex-wrap: wrap;
+  -ms-flex-wrap: wrap;
+  align-items: stretch;
+  border-radius: 4px;
+  -webkit-border-radius: 4px;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+.cover-wrapper .list-h a {
+  -webkit-box-flex: 1;
+  -moz-box-flex: 1;
+  -webkit-flex: 1 0;
+  -ms-flex: 1 0;
+  flex: 1 0;
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: -ms-flexbox /* TWEENER - IE 10 */;
+  display: -webkit-flex /* NEW - Chrome */;
+  display: flex /* NEW, Spec - Opera 12.1, Firefox 20+ */;
+  display: flex;
+  font-weight: 600;
+}
+.cover-wrapper .list-h a img {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: block;
+  border-radius: 2px;
+  -webkit-border-radius: 2px;
+  margin: 4px;
+  min-width: 40px;
+  max-width: 44px;
+}
+@media screen and (max-width: 768px) {
+  .cover-wrapper .list-h a img {
+    min-width: 36px;
+    max-width: 40px;
+  }
+}
+@media screen and (max-width: 500px) {
+  .cover-wrapper .list-h a img {
+    margin: 2px 4px;
+    min-width: 32px;
+    max-width: 36px;
+  }
+}
+@media screen and (max-width: 375px) {
+  .cover-wrapper .list-h a img {
+    min-width: 28px;
+    max-width: 32px;
+  }
+}
+.cover-wrapper {
+  max-width: 100%;
+}
+.cover-wrapper.search .bottom .menu {
+  margin-top: 16px;
+}
+.cover-wrapper.search .bottom .menu .list-h a {
+  white-space: nowrap;
+  -webkit-box-direction: normal;
+  -moz-box-direction: normal;
+  -webkit-box-orient: horizontal;
+  -moz-box-orient: horizontal;
+  -webkit-flex-direction: row;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  align-items: baseline;
+  padding: 2px;
+  margin: 4px;
+  color: var(--color-site-inner);
+  opacity: 0.75;
+  -webkit-opacity: 0.75;
+  -moz-opacity: 0.75;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  border-bottom: 2px solid transparent;
+}
+.cover-wrapper.search .bottom .menu .list-h a i {
+  margin-right: 4px;
+}
+.cover-wrapper.search .bottom .menu .list-h a p {
+  font-size: 0.9375rem;
+}
+.cover-wrapper.search .bottom .menu .list-h a:hover,
+.cover-wrapper.search .bottom .menu .list-h a.active,
+.cover-wrapper.search .bottom .menu .list-h a:active {
+  opacity: 1;
+  -webkit-opacity: 1;
+  -moz-opacity: 1;
+  border-bottom: 2px solid var(--color-site-inner);
+}
+.cover-wrapper.dock .menu,
+.cover-wrapper.featured .menu,
+.cover-wrapper.focus .menu {
+  border-radius: 6px;
+  -webkit-border-radius: 6px;
+}
+.cover-wrapper.dock .menu .list-h a,
+.cover-wrapper.featured .menu .list-h a,
+.cover-wrapper.focus .menu .list-h a {
+  -webkit-box-direction: normal;
+  -moz-box-direction: normal;
+  -webkit-box-orient: vertical;
+  -moz-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  line-height: 24px;
+  border-radius: 4px;
+  -webkit-border-radius: 4px;
+  border-bottom: none;
+  text-align: center;
+  align-content: flex-end;
+  color: rgba(68,68,68,0.7);
+  font-size: 1.5rem;
+}
+@media screen and (max-width: 500px) {
+  .cover-wrapper.dock .menu .list-h a,
+  .cover-wrapper.featured .menu .list-h a,
+  .cover-wrapper.focus .menu .list-h a {
+    padding: 12px 8px;
+  }
+}
+.cover-wrapper.dock .menu .list-h a i,
+.cover-wrapper.featured .menu .list-h a i,
+.cover-wrapper.focus .menu .list-h a i {
+  margin: 8px;
+}
+.cover-wrapper.dock .menu .list-h a p,
+.cover-wrapper.featured .menu .list-h a p,
+.cover-wrapper.focus .menu .list-h a p {
+  font-size: 0.875rem;
+}
+.cover-wrapper.dock .menu .list-h a.active,
+.cover-wrapper.featured .menu .list-h a.active,
+.cover-wrapper.focus .menu .list-h a.active {
+  background: var(--color-card);
+  backdrop-filter: none;
+}
+.cover-wrapper.dock .menu .list-h a.active i,
+.cover-wrapper.featured .menu .list-h a.active i,
+.cover-wrapper.focus .menu .list-h a.active i,
+.cover-wrapper.dock .menu .list-h a.active i+p,
+.cover-wrapper.featured .menu .list-h a.active i+p,
+.cover-wrapper.focus .menu .list-h a.active i+p {
+  color: #3dd9b6;
+}
+.cover-wrapper.dock .menu .list-h a.active img+p,
+.cover-wrapper.featured .menu .list-h a.active img+p,
+.cover-wrapper.focus .menu .list-h a.active img+p {
+  color: var(--color-text);
+}
+.cover-wrapper.dock .menu .list-h a:hover,
+.cover-wrapper.featured .menu .list-h a:hover,
+.cover-wrapper.focus .menu .list-h a:hover {
+  background: var(--color-card);
+}
+.cover-wrapper.dock .top {
+  margin-bottom: 48px;
+}
+.cover-wrapper.dock .menu {
+  background: rgba(255,255,255,0.5);
+  position: absolute;
+  bottom: 0;
+  max-width: 100%;
+}
+@media screen and (max-width: 500px) {
+  .cover-wrapper.dock .menu {
+    width: 100%;
+  }
+}
+.cover-wrapper.dock .menu .list-h {
+  flex-wrap: nowrap;
+  -webkit-flex-wrap: nowrap;
+  -khtml-flex-wrap: nowrap;
+  -moz-flex-wrap: nowrap;
+  -o-flex-wrap: nowrap;
+  -ms-flex-wrap: nowrap;
+  margin: 4px;
+}
+.cover-wrapper.dock .menu .list-h a+a {
+  margin-left: 4px;
+}
+@media screen and (max-width: 500px) {
+  .cover-wrapper.dock .menu .list-h {
+    overflow-x: scroll;
+  }
+  .cover-wrapper.dock .menu .list-h::-webkit-scrollbar {
+    height: 0;
+    width: 0;
+  }
+  .cover-wrapper.dock .menu .list-h::-webkit-scrollbar-track-piece {
+    background: transparent;
+  }
+  .cover-wrapper.dock .menu .list-h::-webkit-scrollbar-thumb {
+    background: #3dd9b6;
+    cursor: pointer;
+    border-radius: 0;
+    -webkit-border-radius: 0;
+  }
+  .cover-wrapper.dock .menu .list-h::-webkit-scrollbar-thumb:hover {
+    background: #ff5722;
+  }
+  .cover-wrapper.dock .menu .list-h a {
+    flex-basis: auto;
+    padding: 12px 0;
+  }
+  .cover-wrapper.dock .menu .list-h a i {
+    margin: 8px 0;
+  }
+  .cover-wrapper.dock .menu .list-h a img {
+    margin: 2px 0;
+  }
+  .cover-wrapper.dock .menu .list-h a+a {
+    margin-left: 2px;
+  }
+}
+@supports (backdrop-filter: blur(20px)) {
+  .cover-wrapper.dock .menu {
+    background: rgba(255,255,255,0.5);
+    backdrop-filter: saturate(200%) blur(20px);
+  }
+}
+.cover-wrapper #parallax-window {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+.parallax-mirror {
+  animation-delay: 0s;
+  animation-duration: 0.5s;
+  animation-fill-mode: forwards;
+  animation-timing-function: ease-out;
+  animation-name: fadeIn;
+}
+@-moz-keyframes fadeIn {
+  0% {
+    opacity: 0;
+    -webkit-opacity: 0;
+    -moz-opacity: 0;
+    filter: blur(12px);
+  }
+  100% {
+    opacity: 1;
+    -webkit-opacity: 1;
+    -moz-opacity: 1;
+  }
+}
+@-webkit-keyframes fadeIn {
+  0% {
+    opacity: 0;
+    -webkit-opacity: 0;
+    -moz-opacity: 0;
+    filter: blur(12px);
+  }
+  100% {
+    opacity: 1;
+    -webkit-opacity: 1;
+    -moz-opacity: 1;
+  }
+}
+@-o-keyframes fadeIn {
+  0% {
+    opacity: 0;
+    -webkit-opacity: 0;
+    -moz-opacity: 0;
+    filter: blur(12px);
+  }
+  100% {
+    opacity: 1;
+    -webkit-opacity: 1;
+    -moz-opacity: 1;
+  }
+}
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    -webkit-opacity: 0;
+    -moz-opacity: 0;
+    filter: blur(12px);
+  }
+  100% {
+    opacity: 1;
+    -webkit-opacity: 1;
+    -moz-opacity: 1;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-mode: 'dark';
+  }
+  :root:not([color-scheme]) {
+    --color-site-body: #121212;
+    --color-read-bkg: #1f1f1f;
+    --color-read-post: #262626;
+    --color-site-bg: #1f1f1f;
+    --color-site-inner: rgba(238,238,238,0.871);
+    --color-site-footer: rgba(170,170,170,0.871);
+    --color-card: #262626;
+    --color-text: rgba(238,238,238,0.871);
+    --color-block: #434343;
+    --color-codeblock: #1f1f1f;
+    --color-inlinecode: #d56d28;
+    --color-h1: rgba(255,255,255,0.871);
+    --color-h2: rgba(255,255,255,0.871);
+    --color-h3: rgba(255,255,255,0.6);
+    --color-h4: rgba(255,255,255,0.6);
+    --color-h5: rgba(255,255,255,0.6);
+    --color-h6: rgba(255,255,255,0.6);
+    --color-p: rgba(217,217,217,0.871);
+    --color-list: rgba(217,217,217,0.871);
+    --color-list-hl: #63e0c4;
+    --color-meta: rgba(191,191,191,0.871);
+    --color-link: rgba(191,191,191,0.871);
+    --color-copyright-bkg: #21252b;
+  }
+  :root:not([color-scheme]) img {
+    filter: brightness(70%) !important;
+  }
+  :root:not([color-scheme]) .blur {
+    background: rgba(31,31,31,0.9) !important;
+  }
+  :root:not([color-scheme]) .white-box.blur {
+    background: rgba(38,38,38,0.9) !important;
+  }
+  :root:not([color-scheme]) .nav-main .u-search-input {
+    background: var(--color-card) !important;
+  }
+  :root:not([color-scheme]) #l_main .article .prev-next>a {
+    background: var(--color-block) !important;
+  }
+  :root:not([color-scheme]) #l_main .article .prev-next>a:hover {
+    background: var(--color-site-bg) !important;
+  }
+  :root:not([color-scheme]) .article blockquote {
+    background: var(--color-block) !important;
+  }
+  :root:not([color-scheme]) .article-title a {
+    color: var(--color-h1) !important;
+  }
+  :root:not([color-scheme]) details>summary {
+    color: var(--color-p) !important;
+    background: var(--color-site-bg) !important;
+  }
+  :root:not([color-scheme]) details {
+    border: 1px solid var(--color-site-bg) !important;
+    background: var(--color-site-bg) !important;
+  }
+  :root:not([color-scheme]) #u-search .modal,
+  :root:not([color-scheme]) #u-search .modal-header,
+  :root:not([color-scheme]) #u-search .modal-body {
+    background: var(--color-card) !important;
+  }
+  :root:not([color-scheme]) #u-search .modal-body .modal-results .result:hover {
+    background: var(--color-block) !important;
+  }
+  :root:not([color-scheme]) .u-search-input:hover {
+    background: var(--color-block) !important;
+  }
+  :root:not([color-scheme]) .u-search-input:focus {
+    background: var(--color-site-body) !important;
+  }
+}
+[color-scheme='dark'] {
+  --color-site-body: #121212;
+  --color-read-bkg: #1f1f1f;
+  --color-read-post: #262626;
+  --color-site-bg: #1f1f1f;
+  --color-site-inner: rgba(238,238,238,0.871);
+  --color-site-footer: rgba(170,170,170,0.871);
+  --color-card: #262626;
+  --color-text: rgba(238,238,238,0.871);
+  --color-block: #434343;
+  --color-codeblock: #1f1f1f;
+  --color-inlinecode: #d56d28;
+  --color-h1: rgba(255,255,255,0.871);
+  --color-h2: rgba(255,255,255,0.871);
+  --color-h3: rgba(255,255,255,0.6);
+  --color-h4: rgba(255,255,255,0.6);
+  --color-h5: rgba(255,255,255,0.6);
+  --color-h6: rgba(255,255,255,0.6);
+  --color-p: rgba(217,217,217,0.871);
+  --color-list: rgba(217,217,217,0.871);
+  --color-list-hl: #63e0c4;
+  --color-meta: rgba(191,191,191,0.871);
+  --color-link: rgba(191,191,191,0.871);
+  --color-copyright-bkg: #21252b;
+}
+[color-scheme='dark'] img {
+  filter: brightness(70%) !important;
+}
+[color-scheme='dark'] .blur {
+  background: rgba(31,31,31,0.9) !important;
+}
+[color-scheme='dark'] .white-box.blur {
+  background: rgba(38,38,38,0.9) !important;
+}
+[color-scheme='dark'] .nav-main .u-search-input {
+  background: var(--color-card) !important;
+}
+[color-scheme='dark'] #l_main .article .prev-next>a {
+  background: var(--color-block) !important;
+}
+[color-scheme='dark'] #l_main .article .prev-next>a:hover {
+  background: var(--color-site-bg) !important;
+}
+[color-scheme='dark'] .article blockquote {
+  background: var(--color-block) !important;
+}
+[color-scheme='dark'] .article-title a {
+  color: var(--color-h1) !important;
+}
+[color-scheme='dark'] details>summary {
+  color: var(--color-p) !important;
+  background: var(--color-site-bg) !important;
+}
+[color-scheme='dark'] details {
+  border: 1px solid var(--color-site-bg) !important;
+  background: var(--color-site-bg) !important;
+}
+[color-scheme='dark'] #u-search .modal,
+[color-scheme='dark'] #u-search .modal-header,
+[color-scheme='dark'] #u-search .modal-body {
+  background: var(--color-card) !important;
+}
+[color-scheme='dark'] #u-search .modal-body .modal-results .result:hover {
+  background: var(--color-block) !important;
+}
+[color-scheme='dark'] .u-search-input:hover {
+  background: var(--color-block) !important;
+}
+[color-scheme='dark'] .u-search-input:focus {
+  background: var(--color-site-body) !important;
+}
+@media screen and (max-width: 500px) {
+  [color-scheme='dark'] .l_header .m_search {
+    background: var(--color-site-bg) !important;
+  }
+}
+@font-face {
+  font-family: 'UbuntuMono';
+  src: url("https://unpkg.com/volantis-static@0.0.1660614606622/media/fonts/UbuntuMono/UbuntuMono-Regular.ttf");
+  font-weight: 'normal';
+  font-style: 'normal';
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Varela Round';
+  src: url("https://unpkg.com/volantis-static@0.0.1660614606622/media/fonts/VarelaRound/VarelaRound-Regular.ttf");
+  font-weight: 'normal';
+  font-style: 'normal';
+  font-display: swap;
+}
+.l_header {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  width: 100%;
+  height: 64px;
+  background: var(--color-card);
+  box-shadow: 0 1px 2px 0px rgba(0,0,0,0.1);
+  -webkit-box-shadow: 0 1px 2px 0px rgba(0,0,0,0.1);
+}
+.l_header.auto {
+  transition: opacity 0.4s ease;
+  -webkit-transition: opacity 0.4s ease;
+  -khtml-transition: opacity 0.4s ease;
+  -moz-transition: opacity 0.4s ease;
+  -o-transition: opacity 0.4s ease;
+  -ms-transition: opacity 0.4s ease;
+  visibility: hidden;
+}
+.l_header.auto.show {
+  opacity: 1 !important;
+  -webkit-opacity: 1 !important;
+  -moz-opacity: 1 !important;
+  visibility: visible;
+}
+.l_header .container {
+  margin-left: 16px;
+  margin-right: 16px;
+}
+.l_header #wrapper {
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+.l_header #wrapper .nav-main,
+.l_header #wrapper .nav-sub {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: -ms-flexbox /* TWEENER - IE 10 */;
+  display: -webkit-flex /* NEW - Chrome */;
+  display: flex /* NEW, Spec - Opera 12.1, Firefox 20+ */;
+  display: flex;
+  flex-wrap: nowrap;
+  -webkit-flex-wrap: nowrap;
+  -khtml-flex-wrap: nowrap;
+  -moz-flex-wrap: nowrap;
+  -o-flex-wrap: nowrap;
+  -ms-flex-wrap: nowrap;
+  justify-content: space-between;
+  -webkit-justify-content: space-between;
+  -khtml-justify-content: space-between;
+  -moz-justify-content: space-between;
+  -o-justify-content: space-between;
+  -ms-justify-content: space-between;
+  align-items: center;
+}
+.l_header #wrapper .nav-main {
+  transition: all 0.28s ease;
+  -webkit-transition: all 0.28s ease;
+  -khtml-transition: all 0.28s ease;
+  -moz-transition: all 0.28s ease;
+  -o-transition: all 0.28s ease;
+  -ms-transition: all 0.28s ease;
+}
+.l_header #wrapper.sub .nav-main {
+  transform: translateY(-64px);
+  -webkit-transform: translateY(-64px);
+  -khtml-transform: translateY(-64px);
+  -moz-transform: translateY(-64px);
+  -o-transform: translateY(-64px);
+  -ms-transform: translateY(-64px);
+}
+.l_header #wrapper .nav-sub {
+  transition: all 0.28s ease;
+  -webkit-transition: all 0.28s ease;
+  -khtml-transition: all 0.28s ease;
+  -moz-transition: all 0.28s ease;
+  -o-transition: all 0.28s ease;
+  -ms-transition: all 0.28s ease;
+  opacity: 0;
+  -webkit-opacity: 0;
+  -moz-opacity: 0;
+  height: 64px;
+  width: calc(100% - 2 * 16px);
+  position: absolute;
+}
+.l_header #wrapper .nav-sub ::-webkit-scrollbar {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: none;
+}
+@media screen and (min-width: 2048px) {
+  .l_header #wrapper .nav-sub {
+    max-width: 55vw;
+    margin: auto;
+  }
+}
+.l_header #wrapper.sub .nav-sub {
+  opacity: 1;
+  -webkit-opacity: 1;
+  -moz-opacity: 1;
+}
+.l_header #wrapper .title {
+  position: relative;
+  color: var(--color-text);
+  padding-left: 24px;
+  max-height: 64px;
+}
+.l_header #wrapper .nav-main .title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+  line-height: 64px;
+  padding: 0 24px;
+  font-size: 1.25rem;
+  font-family: "Varela Round", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, Helvetica, monospace;
+}
+.l_header #wrapper .nav-main .title img {
+  height: 64px;
+}
+.l_header .nav-sub {
+  max-width: 1280px;
+  margin: auto;
+}
+.l_header .nav-sub .title {
+  font-weight: bold;
+  font-family: UbuntuMono, "Varela Round", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, Menlo, Monaco, monospace, sans-serif;
+  line-height: 1.2;
+  max-height: 64px;
+  white-space: normal;
+  flex-shrink: 1;
+}
+.l_header .switcher {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: none;
+  line-height: 64px;
+  align-items: center;
+}
+.l_header .switcher .s-toc {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: none;
+}
+@media screen and (max-width: 768px) {
+  .l_header .switcher .s-toc {
+    display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+    display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+    display: -ms-flexbox /* TWEENER - IE 10 */;
+    display: -webkit-flex /* NEW - Chrome */;
+    display: flex /* NEW, Spec - Opera 12.1, Firefox 20+ */;
+    display: flex;
+  }
+}
+.l_header .switcher >li {
+  height: 48px;
+  transition: all 0.28s ease;
+  -webkit-transition: all 0.28s ease;
+  -khtml-transition: all 0.28s ease;
+  -moz-transition: all 0.28s ease;
+  -o-transition: all 0.28s ease;
+  -ms-transition: all 0.28s ease;
+  margin: 2px;
+}
+@media screen and (max-width: 500px) {
+  .l_header .switcher >li {
+    margin: 0 1px;
+    height: 48px;
+  }
+}
+.l_header .switcher >li >a {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: -ms-flexbox /* TWEENER - IE 10 */;
+  display: -webkit-flex /* NEW - Chrome */;
+  display: flex /* NEW, Spec - Opera 12.1, Firefox 20+ */;
+  display: flex;
+  justify-content: center;
+  -webkit-justify-content: center;
+  -khtml-justify-content: center;
+  -moz-justify-content: center;
+  -o-justify-content: center;
+  -ms-justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0.85em 1.1em;
+  border-radius: 100px;
+  -webkit-border-radius: 100px;
+  border: none;
+  transition: all 0.28s ease;
+  -webkit-transition: all 0.28s ease;
+  -khtml-transition: all 0.28s ease;
+  -moz-transition: all 0.28s ease;
+  -o-transition: all 0.28s ease;
+  -ms-transition: all 0.28s ease;
+  color: #3dd9b6;
+}
+.l_header .switcher >li >a:hover {
+  border: none;
+}
+.l_header .switcher >li >a.active,
+.l_header .switcher >li >a:active {
+  border: none;
+  background: var(--color-site-bg);
+}
+@media screen and (max-width: 500px) {
+  .l_header .switcher >li >a {
+    width: 36px;
+    height: 48px;
+  }
+}
+.l_header .nav-sub .switcher {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: -ms-flexbox /* TWEENER - IE 10 */;
+  display: -webkit-flex /* NEW - Chrome */;
+  display: flex /* NEW, Spec - Opera 12.1, Firefox 20+ */;
+  display: flex;
+}
+.l_header .m_search {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: -ms-flexbox /* TWEENER - IE 10 */;
+  display: -webkit-flex /* NEW - Chrome */;
+  display: flex /* NEW, Spec - Opera 12.1, Firefox 20+ */;
+  display: flex;
+  height: 64px;
+  width: 240px;
+  transition: all 0.28s ease;
+  -webkit-transition: all 0.28s ease;
+  -khtml-transition: all 0.28s ease;
+  -moz-transition: all 0.28s ease;
+  -o-transition: all 0.28s ease;
+  -ms-transition: all 0.28s ease;
+}
+@media screen and (max-width: 1024px) {
+  .l_header .m_search {
+    width: 44px;
+    min-width: 44px;
+  }
+  .l_header .m_search input::placeholder {
+    opacity: 0;
+    -webkit-opacity: 0;
+    -moz-opacity: 0;
+  }
+  .l_header .m_search:hover {
+    width: 240px;
+  }
+  .l_header .m_search:hover input::placeholder {
+    opacity: 1;
+    -webkit-opacity: 1;
+    -moz-opacity: 1;
+  }
+}
+@media screen and (min-width: 500px) {
+  .l_header .m_search:hover .input {
+    width: 100%;
+  }
+  .l_header .m_search:hover .input::placeholder {
+    opacity: 1;
+    -webkit-opacity: 1;
+    -moz-opacity: 1;
+  }
+}
+@media screen and (max-width: 500px) {
+  .l_header .m_search {
+    min-width: 0;
+  }
+  .l_header .m_search input::placeholder {
+    opacity: 1;
+    -webkit-opacity: 1;
+    -moz-opacity: 1;
+  }
+}
+.l_header .m_search .form {
+  position: relative;
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: -ms-flexbox /* TWEENER - IE 10 */;
+  display: -webkit-flex /* NEW - Chrome */;
+  display: flex /* NEW, Spec - Opera 12.1, Firefox 20+ */;
+  display: flex;
+  width: 100%;
+  align-items: center;
+}
+.l_header .m_search .icon {
+  position: absolute;
+  width: 36px;
+  left: 5px;
+  color: var(--color-meta);
+}
+@media screen and (max-width: 500px) {
+  .l_header .m_search .icon {
+    display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+    display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+    display: none;
+  }
+}
+.l_header .m_search .input {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: block;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  line-height: 1.3;
+  width: 100%;
+  color: var(--color-text);
+  background: #fafafa;
+  box-shadow: none;
+  -webkit-box-shadow: none;
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  padding-left: 40px;
+  font-size: 0.875rem;
+  border-radius: 8px;
+  -webkit-border-radius: 8px;
+  border: none;
+  transition: all 0.28s ease;
+  -webkit-transition: all 0.28s ease;
+  -khtml-transition: all 0.28s ease;
+  -moz-transition: all 0.28s ease;
+  -o-transition: all 0.28s ease;
+  -ms-transition: all 0.28s ease;
+}
+@media screen and (min-width: 500px) {
+  .l_header .m_search .input:focus {
+    box-shadow: 0 4px 8px 0px rgba(0,0,0,0.1);
+    -webkit-box-shadow: 0 4px 8px 0px rgba(0,0,0,0.1);
+  }
+}
+@media screen and (max-width: 500px) {
+  .l_header .m_search .input {
+    background: var(--color-block);
+    padding-left: 8px;
+    border: none;
+  }
+  .l_header .m_search .input:hover,
+  .l_header .m_search .input:focus {
+    border: none;
+  }
+}
+@media (max-width: 500px) {
+  .l_header .m_search {
+    left: 0;
+    width: 0;
+    overflow: hidden;
+    position: absolute;
+    background: #fff;
+    transition: all 0.28s ease;
+    -webkit-transition: all 0.28s ease;
+    -khtml-transition: all 0.28s ease;
+    -moz-transition: all 0.28s ease;
+    -o-transition: all 0.28s ease;
+    -ms-transition: all 0.28s ease;
+  }
+  .l_header .m_search .input {
+    border-radius: 32px;
+    -webkit-border-radius: 32px;
+    margin-left: 16px;
+    padding-left: 16px;
+  }
+  .l_header.z_search-open .m_search {
+    width: 100%;
+  }
+  .l_header.z_search-open .m_search .input {
+    width: calc(100% - 120px);
+  }
+}
+ul.m-pc >li>a {
+  color: inherit;
+  border-bottom: 2px solid transparent;
+}
+ul.m-pc >li>a:active,
+ul.m-pc >li>a.active {
+  border-bottom: 2px solid #3dd9b6;
+}
+ul.m-pc li:hover >ul.list-v,
+ul.list-v li:hover >ul.list-v {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: block;
+}
+ul.nav-list-h {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: -ms-flexbox /* TWEENER - IE 10 */;
+  display: -webkit-flex /* NEW - Chrome */;
+  display: flex /* NEW, Spec - Opera 12.1, Firefox 20+ */;
+  display: flex;
+  align-items: stretch;
+}
+ul.nav-list-h>li {
+  position: relative;
+  justify-content: center;
+  -webkit-justify-content: center;
+  -khtml-justify-content: center;
+  -moz-justify-content: center;
+  -o-justify-content: center;
+  -ms-justify-content: center;
+  height: 100%;
+  line-height: 2.4;
+  border-radius: 4px;
+  -webkit-border-radius: 4px;
+}
+ul.nav-list-h>li >a {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 600;
+}
+ul.list-v {
+  z-index: 1;
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: none;
+  position: absolute;
+  background: var(--color-card);
+  box-shadow: 0 2px 4px 0px rgba(0,0,0,0.08), 0 4px 8px 0px rgba(0,0,0,0.08), 0 8px 16px 0px rgba(0,0,0,0.08);
+  -webkit-box-shadow: 0 2px 4px 0px rgba(0,0,0,0.08), 0 4px 8px 0px rgba(0,0,0,0.08), 0 8px 16px 0px rgba(0,0,0,0.08);
+  margin-top: -6px;
+  border-radius: 4px;
+  -webkit-border-radius: 4px;
+  padding: 8px 0;
+}
+ul.list-v.show {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: block;
+}
+ul.list-v hr {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+ul.list-v >li {
+  white-space: nowrap;
+  word-break: keep-all;
+}
+ul.list-v >li.header {
+  font-size: 0.78125rem;
+  font-weight: bold;
+  line-height: 2em;
+  color: var(--color-meta);
+  margin: 8px 16px 4px;
+}
+ul.list-v >li.header i {
+  margin-right: 8px;
+}
+ul.list-v >li ul {
+  margin-left: 0;
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: none;
+  margin-top: -40px;
+}
+ul.list-v .aplayer-container {
+  min-height: 64px;
+  padding: 6px 16px;
+}
+ul.list-v >li>a {
+  transition: all 0.28s ease;
+  -webkit-transition: all 0.28s ease;
+  -khtml-transition: all 0.28s ease;
+  -moz-transition: all 0.28s ease;
+  -o-transition: all 0.28s ease;
+  -ms-transition: all 0.28s ease;
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: block;
+  color: var(--color-list);
+  font-size: 0.875rem;
+  font-weight: bold;
+  line-height: 36px;
+  padding: 0 20px 0 16px;
+  text-overflow: ellipsis;
+  margin: 0 4px;
+  border-radius: 4px;
+  -webkit-border-radius: 4px;
+}
+@media screen and (max-width: 1024px) {
+  ul.list-v >li>a {
+    line-height: 40px;
+  }
+}
+ul.list-v >li>a >i {
+  margin-right: 8px;
+}
+ul.list-v >li>a:active,
+ul.list-v >li>a.active {
+  color: var(--color-list-hl);
+}
+ul.list-v >li>a:hover {
+  color: var(--color-list-hl);
+  background: var(--color-site-bg);
+}
+.l_header .menu >ul>li>a {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: block;
+  padding: 0 8px;
+}
+.l_header .menu >ul>li>a >i {
+  margin-right: 4px;
+}
+.l_header ul.nav-list-h>li {
+  color: var(--color-list);
+  line-height: 64px;
+}
+.l_header ul.nav-list-h>li >a {
+  max-height: 64px;
+  overflow: hidden;
+  color: inherit;
+}
+.l_header ul.nav-list-h>li >a:active,
+.l_header ul.nav-list-h>li >a.active {
+  color: #3dd9b6;
+}
+.l_header ul.nav-list-h>li:hover>a {
+  color: var(--color-list-hl);
+}
+.l_header ul.nav-list-h>li i.music {
+  animation: rotate-effect 1.5s linear infinite;
+  -webkit-animation: rotate-effect 1.5s linear infinite;
+  -khtml-animation: rotate-effect 1.5s linear infinite;
+  -moz-animation: rotate-effect 1.5s linear infinite;
+  -o-animation: rotate-effect 1.5s linear infinite;
+  -ms-animation: rotate-effect 1.5s linear infinite;
+}
+@-moz-keyframes rotate-effect {
+  0% {
+    transform: rotate(0);
+    -webkit-transform: rotate(0);
+    -khtml-transform: rotate(0);
+    -moz-transform: rotate(0);
+    -o-transform: rotate(0);
+    -ms-transform: rotate(0);
+  }
+  25% {
+    transform: rotate(90deg);
+    -webkit-transform: rotate(90deg);
+    -khtml-transform: rotate(90deg);
+    -moz-transform: rotate(90deg);
+    -o-transform: rotate(90deg);
+    -ms-transform: rotate(90deg);
+  }
+  50% {
+    transform: rotate(180deg);
+    -webkit-transform: rotate(180deg);
+    -khtml-transform: rotate(180deg);
+    -moz-transform: rotate(180deg);
+    -o-transform: rotate(180deg);
+    -ms-transform: rotate(180deg);
+  }
+  75% {
+    transform: rotate(270deg);
+    -webkit-transform: rotate(270deg);
+    -khtml-transform: rotate(270deg);
+    -moz-transform: rotate(270deg);
+    -o-transform: rotate(270deg);
+    -ms-transform: rotate(270deg);
+  }
+  100% {
+    transform: rotate(360deg);
+    -webkit-transform: rotate(360deg);
+    -khtml-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+  }
+}
+@-webkit-keyframes rotate-effect {
+  0% {
+    transform: rotate(0);
+    -webkit-transform: rotate(0);
+    -khtml-transform: rotate(0);
+    -moz-transform: rotate(0);
+    -o-transform: rotate(0);
+    -ms-transform: rotate(0);
+  }
+  25% {
+    transform: rotate(90deg);
+    -webkit-transform: rotate(90deg);
+    -khtml-transform: rotate(90deg);
+    -moz-transform: rotate(90deg);
+    -o-transform: rotate(90deg);
+    -ms-transform: rotate(90deg);
+  }
+  50% {
+    transform: rotate(180deg);
+    -webkit-transform: rotate(180deg);
+    -khtml-transform: rotate(180deg);
+    -moz-transform: rotate(180deg);
+    -o-transform: rotate(180deg);
+    -ms-transform: rotate(180deg);
+  }
+  75% {
+    transform: rotate(270deg);
+    -webkit-transform: rotate(270deg);
+    -khtml-transform: rotate(270deg);
+    -moz-transform: rotate(270deg);
+    -o-transform: rotate(270deg);
+    -ms-transform: rotate(270deg);
+  }
+  100% {
+    transform: rotate(360deg);
+    -webkit-transform: rotate(360deg);
+    -khtml-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+  }
+}
+@-o-keyframes rotate-effect {
+  0% {
+    transform: rotate(0);
+    -webkit-transform: rotate(0);
+    -khtml-transform: rotate(0);
+    -moz-transform: rotate(0);
+    -o-transform: rotate(0);
+    -ms-transform: rotate(0);
+  }
+  25% {
+    transform: rotate(90deg);
+    -webkit-transform: rotate(90deg);
+    -khtml-transform: rotate(90deg);
+    -moz-transform: rotate(90deg);
+    -o-transform: rotate(90deg);
+    -ms-transform: rotate(90deg);
+  }
+  50% {
+    transform: rotate(180deg);
+    -webkit-transform: rotate(180deg);
+    -khtml-transform: rotate(180deg);
+    -moz-transform: rotate(180deg);
+    -o-transform: rotate(180deg);
+    -ms-transform: rotate(180deg);
+  }
+  75% {
+    transform: rotate(270deg);
+    -webkit-transform: rotate(270deg);
+    -khtml-transform: rotate(270deg);
+    -moz-transform: rotate(270deg);
+    -o-transform: rotate(270deg);
+    -ms-transform: rotate(270deg);
+  }
+  100% {
+    transform: rotate(360deg);
+    -webkit-transform: rotate(360deg);
+    -khtml-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+  }
+}
+@keyframes rotate-effect {
+  0% {
+    transform: rotate(0);
+    -webkit-transform: rotate(0);
+    -khtml-transform: rotate(0);
+    -moz-transform: rotate(0);
+    -o-transform: rotate(0);
+    -ms-transform: rotate(0);
+  }
+  25% {
+    transform: rotate(90deg);
+    -webkit-transform: rotate(90deg);
+    -khtml-transform: rotate(90deg);
+    -moz-transform: rotate(90deg);
+    -o-transform: rotate(90deg);
+    -ms-transform: rotate(90deg);
+  }
+  50% {
+    transform: rotate(180deg);
+    -webkit-transform: rotate(180deg);
+    -khtml-transform: rotate(180deg);
+    -moz-transform: rotate(180deg);
+    -o-transform: rotate(180deg);
+    -ms-transform: rotate(180deg);
+  }
+  75% {
+    transform: rotate(270deg);
+    -webkit-transform: rotate(270deg);
+    -khtml-transform: rotate(270deg);
+    -moz-transform: rotate(270deg);
+    -o-transform: rotate(270deg);
+    -ms-transform: rotate(270deg);
+  }
+  100% {
+    transform: rotate(360deg);
+    -webkit-transform: rotate(360deg);
+    -khtml-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+  }
+}
+.menu-phone li ul.list-v {
+  right: calc(100% - 0.5 * 16px);
+}
+.menu-phone li ul.list-v ul {
+  right: calc(100% - 0.5 * 16px);
+}
+#wrapper {
+  max-width: 1280px;
+  margin: auto;
+}
+@media screen and (min-width: 2048px) {
+  #wrapper {
+    max-width: 55vw;
+  }
+}
+#wrapper .menu {
+  -webkit-box-flex: 1;
+  -moz-box-flex: 1;
+  -webkit-flex: 1 1;
+  -ms-flex: 1 1;
+  flex: 1 1;
+  margin: 0 16px 0 0;
+}
+#wrapper .menu .list-v ul {
+  left: calc(100% - 0.5 * 16px);
+}
+.menu-phone {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: none;
+  margin-top: 16px;
+  right: 8px;
+  transition: all 0.28s ease;
+  -webkit-transition: all 0.28s ease;
+  -khtml-transition: all 0.28s ease;
+  -moz-transition: all 0.28s ease;
+  -o-transition: all 0.28s ease;
+  -ms-transition: all 0.28s ease;
+}
+.menu-phone ul {
+  right: calc(100% - 0.5 * 16px);
+}
+@media screen and (max-width: 500px) {
+  .menu-phone {
+    display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+    display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+    display: block;
+  }
+}
+.l_header {
+  max-width: 65vw;
+  left: calc((100% - 65vw) * 0.5);
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+@media screen and (max-width: 2048px) {
+  .l_header {
+    max-width: 1312px;
+    left: calc((100% - 1312px) * 0.5);
+  }
+}
+@media screen and (max-width: 1312px) {
+  .l_header {
+    left: 0;
+    border-radius: 0;
+    -webkit-border-radius: 0;
+    max-width: 100%;
+  }
+}
+@media screen and (max-width: 500px) {
+  .l_header .container {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .l_header #wrapper .nav-main .title {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .l_header #wrapper .nav-sub {
+    width: 100%;
+  }
+  .l_header #wrapper .nav-sub .title {
+    overflow-y: scroll;
+    margin-top: 2px;
+    padding: 8px 16px;
+  }
+  .l_header #wrapper .switcher {
+    display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+    display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+    display: -ms-flexbox /* TWEENER - IE 10 */;
+    display: -webkit-flex /* NEW - Chrome */;
+    display: flex /* NEW, Spec - Opera 12.1, Firefox 20+ */;
+    display: flex;
+    margin-right: 8px;
+  }
+  .l_header .menu {
+    display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+    display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+    display: none;
+  }
+}
+@media screen and (max-width: 500px) {
+  .list-v li {
+    max-width: 270px;
+  }
+}
+#u-search {
+  display: -webkit-box /* OLD - iOS 6-, Safari 3.1-6 */;
+  display: -moz-box /* OLD - Firefox 19- (buggy but mostly works) */;
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 60px 20px;
+  z-index: 1001;
+}
+@media screen and (max-width: 680px) {
+  #u-search {
+    padding: 0px;
+  }
+}
+@media screen and (prefers-color-scheme: dark) and (max-width: 500px) {
+  .l_header .m_search {
+    background: var(--color-site-bg) !important;
+  }
+}
+
+  </style>
+  <link rel="stylesheet" href="/css/style.css" media="print" onload="this.media='all';this.onload=null">
+  <noscript><link rel="stylesheet" href="/css/style.css"></noscript>
+    <script>
+      let userColorScheme=localStorage.getItem("color-scheme")
+      if(userColorScheme){
+        document.documentElement.setAttribute("color-scheme", userColorScheme);
+      }
+    </script>
+  
+<script>
+if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMode))
+    document.write(
+	'<style>'+
+		'html{'+
+			'overflow-x: hidden !important;'+
+			'overflow-y: hidden !important;'+
+		'}'+
+		'.kill-ie{'+
+			'text-align:center;'+
+			'height: 100%;'+
+			'margin-top: 15%;'+
+			'margin-bottom: 5500%;'+
+		'}'+
+    '.kill-t{'+
+      'font-size: 2rem;'+
+    '}'+
+    '.kill-c{'+
+      'font-size: 1.2rem;'+
+    '}'+
+		'#l_header,#l_body{'+
+			'display: none;'+
+		'}'+
+	'</style>'+
+    '<div class="kill-ie">'+
+        `<span class="kill-t"><b>Sorry, your browser cannot access this site</b></span><br/>`+
+        `<span class="kill-c">Microsoft has terminated support for Internet Explorer (IE) 10 and earlier versions in 2016. <br/>There are great security risks to continue using it. Please use contemporary mainstream browsers to access.</span><br/>`+
+        `<a target="_blank" rel="noopener" href="https://blogs.windows.com/windowsexperience/2021/05/19/the-future-of-internet-explorer-on-windows-10-is-in-microsoft-edge/"><strong>Learn more ></strong></a>`+
+    '</div>');
+</script>
+
+
+<noscript>
+	<style>
+		html{
+			overflow-x: hidden !important;
+			overflow-y: hidden !important;
+		}
+		.kill-noscript{
+			text-align:center;
+			height: 100%;
+			margin-top: 15%;
+			margin-bottom: 5500%;
+		}
+    .kill-t{
+      font-size: 2rem;
+    }
+    .kill-c{
+      font-size: 1.2rem;
+    }
+		#l_header,#l_body{
+			display: none;
+		}
+	</style>
+    <div class="kill-noscript">
+        <span class="kill-t"><b>Sorry, your browser cannot access this site</b></span><br/>
+        <span class="kill-c">This page requires browser support (enable) JavaScript</span><br/>
+        <a target="_blank" rel="noopener" href="https://www.baidu.com/s?wd=启用JavaScript"><strong>Learn more ></strong></a>
+    </div>
+</noscript>
+
+
+  <script>
+  /************这个文件存放不需要重载的全局变量和全局函数*********/
+  window.volantis = {}; // volantis 全局变量
+  volantis.debug = "env"; // 调试模式
+  volantis.dom = {}; // 页面Dom see: /source/js/app.js etc.
+  /******************** volantis.dom.$ ********************************/
+  // 注：这里没有选择器，也没有forEach一次只处理一个dom，这里重新封装主题常用的dom方法，返回的是dom对象，对象包含了以下方法，同时保留dom的原生API
+  function volantisDom(ele) {
+    if (!ele) ele = document.createElement("div")
+    this.ele = ele;
+    // ==============================================================
+    this.ele.find = (c) => {
+      let q = this.ele.querySelector(c)
+      if (q)
+        return new volantisDom(q)
+    }
+    // ==============================================================
+    this.ele.hasClass = (c) => {
+      return this.ele.className.match(new RegExp('(\\s|^)' + c + '(\\s|$)'));
+    }
+    this.ele.addClass = (c) => {
+      this.ele.classList.add(c);
+      return this.ele
+    }
+    this.ele.removeClass = (c) => {
+      this.ele.classList.remove(c);
+      return this.ele
+    }
+    this.ele.toggleClass = (c) => {
+      if (this.ele.hasClass(c)) {
+        this.ele.removeClass(c)
+      } else {
+        this.ele.addClass(c)
+      }
+      return this.ele
+    }
+    // ==============================================================
+    this.ele.on = (c, f) => {
+      this.ele.addEventListener(c, f, false)
+      return this.ele
+    }
+    this.ele.click = (f, r) => {
+      this.ele.on("click", f, r)
+      return this.ele
+    }
+    this.ele.scroll = (f, r) => {
+      this.ele.on("scroll", f, r)
+      return this.ele
+    }
+    // ==============================================================
+    this.ele.html = (c) => {
+      // if(c=== undefined){
+      //   return this.ele.innerHTML
+      // }else{
+      this.ele.innerHTML = c
+      return this.ele
+      // }
+    }
+    // ==============================================================
+    this.ele.hide = (c) => {
+      this.ele.style.display = "none"
+      return this.ele
+    }
+    this.ele.show = (c) => {
+      this.ele.style.display = "block"
+      return this.ele
+    }
+    // ==============================================================
+    return this.ele
+  }
+  volantis.dom.$ = (ele) => {
+    return !!ele ? new volantisDom(ele) : null;
+  }
+  /******************** RunItem ********************************/
+  function RunItem() {
+    this.list = []; // 存放回调函数
+    this.start = () => {
+      for (var i = 0; i < this.list.length; i++) {
+        this.list[i].run();
+      }
+    };
+    this.push = (fn, name, setRequestAnimationFrame = true) => {
+      let myfn = fn
+      if (setRequestAnimationFrame) {
+        myfn = () => {
+          volantis.requestAnimationFrame(fn)
+        }
+      }
+      var f = new Item(myfn, name);
+      this.list.push(f);
+    };
+    this.remove = (name) => {
+      for (let index = 0; index < this.list.length; index++) {
+        const e = this.list[index];
+        if (e.name == name) {
+          this.list.splice(index, 1);
+        }
+      }
+    }
+    // 构造一个可以run的对象
+    function Item(fn, name) {
+      // 函数名称
+      this.name = name || fn.name;
+      // run方法
+      this.run = () => {
+        try {
+          fn()
+        } catch (error) {
+          console.log(error);
+        }
+      };
+    }
+  }
+  /******************** RightMenu ********************************/
+  // volantis.rightmenu.handle(callBack[,"callBackName"]) 外部菜单项控制
+  // 可在 volantis.mouseEvent 处获取右键事件
+  volantis.rightmenu = {};
+  volantis.rightmenu.method = {
+    handle: new RunItem(),
+  }
+  volantis.rightmenu = Object.assign(volantis.rightmenu, {
+    handle: volantis.rightmenu.method.handle.push,
+  });
+  /********************  Dark Mode  ********************************/
+  // /layout/_partial/scripts/darkmode.ejs
+  // volantis.dark.mode 当前模式 dark or light
+  // volantis.dark.toggle() 暗黑模式触发器
+  // volantis.dark.push(callBack[,"callBackName"]) 传入触发器回调函数
+  volantis.dark = {};
+  volantis.dark.method = {
+    toggle: new RunItem(),
+  };
+  volantis.dark = Object.assign(volantis.dark, {
+    push: volantis.dark.method.toggle.push,
+  });
+  /********************  Message  ********************************/
+  // VolantisApp.message
+  /********************  isMobile  ********************************/
+  // /source/js/app.js
+  // volantis.isMobile
+  // volantis.isMobileOld
+  /********************脚本动态加载函数********************************/
+  // volantis.js(src, cb)  cb 可以传入onload回调函数 或者 JSON对象 例如: volantis.js("src", ()=>{}) 或 volantis.js("src", {defer:true,onload:()=>{}})
+  // volantis.css(src)
+
+  // 返回Promise对象，如下方法同步加载资源，这利于处理文件资源之间的依赖关系，例如：APlayer 需要在 MetingJS 之前加载
+  // (async () => {
+  //     await volantis.js("...theme.plugins.aplayer.js.aplayer...")
+  //     await volantis.js("...theme.plugins.aplayer.js.meting...")
+  // })();
+
+  // 已经加入了setTimeout
+  volantis.js = (src, cb) => {
+    return new Promise(resolve => {
+      setTimeout(function () {
+        var HEAD = document.getElementsByTagName("head")[0] || document.documentElement;
+        var script = document.createElement("script");
+        script.setAttribute("type", "text/javascript");
+        if (cb) {
+          if (JSON.stringify(cb)) {
+            for (let p in cb) {
+              if (p == "onload") {
+                script[p] = () => {
+                  cb[p]()
+                  resolve()
+                }
+              } else {
+                script[p] = cb[p]
+                script.onload = resolve
+              }
+            }
+          } else {
+            script.onload = () => {
+              cb()
+              resolve()
+            };
+          }
+        } else {
+          script.onload = resolve
+        }
+        script.setAttribute("src", src);
+        HEAD.appendChild(script);
+      });
+    });
+  }
+  volantis.css = (src) => {
+    return new Promise(resolve => {
+      setTimeout(function () {
+        var link = document.createElement('link');
+        link.rel = "stylesheet";
+        link.href = src;
+        link.onload = resolve;
+        document.getElementsByTagName("head")[0].appendChild(link);
+      });
+    });
+  }
+  /********************按需加载的插件********************************/
+  // volantis.import.jQuery().then(()=>{})
+  volantis.import = {
+    jQuery: () => {
+      if (typeof jQuery == "undefined") {
+        return volantis.js("https://unpkg.com/jquery@3.7.1/dist/jquery.min.js")
+      } else {
+        return new Promise(resolve => {
+          resolve()
+        });
+      }
+    }
+  }
+  /********************** requestAnimationFrame ********************************/
+  // 1、requestAnimationFrame 会把每一帧中的所有 DOM 操作集中起来，在一次重绘或回流中就完成，并且重绘或回流的时间间隔紧紧跟随浏览器的刷新频率，一般来说，这个频率为每秒60帧。
+  // 2、在隐藏或不可见的元素中，requestAnimationFrame 将不会进行重绘或回流，这当然就意味着更少的的 cpu，gpu 和内存使用量。
+  volantis.requestAnimationFrame = (fn) => {
+    if (!window.requestAnimationFrame) {
+      window.requestAnimationFrame = window.requestAnimationFrame || window.mozRequestAnimationFrame || window.webkitRequestAnimationFrame;
+    }
+    window.requestAnimationFrame(fn)
+  }
+  /************************ layoutHelper *****************************************/
+  volantis.layoutHelper = (helper, html, opt) => {
+    opt = Object.assign({ clean: false}, opt)
+    function myhelper(helper, html, clean) {
+      volantis.tempDiv = document.createElement("div");
+      volantis.tempDiv.innerHTML = html;
+      let layoutHelper = document.querySelector("#layoutHelper-" + helper)
+      if (layoutHelper) {
+        if (clean) {
+          layoutHelper.innerHTML = ""
+        }
+        layoutHelper.append(volantis.tempDiv);
+      }
+    }
+    myhelper(helper, html, opt.clean)
+  }
+  /****************************** 滚动事件处理 ****************************************/
+  volantis.scroll = {
+    engine: new RunItem(),
+    unengine: new RunItem(),
+  };
+  volantis.scroll = Object.assign(volantis.scroll, {
+    push: volantis.scroll.engine.push,
+  });
+  // 滚动条距离顶部的距离
+  volantis.scroll.getScrollTop = () => {
+    let scrollPos;
+    if (window.pageYOffset) {
+      scrollPos = window.pageYOffset;
+    } else if (document.compatMode && document.compatMode != 'BackCompat') {
+      scrollPos = document.documentElement.scrollTop;
+    } else if (document.body) {
+      scrollPos = document.body.scrollTop;
+    }
+    return scrollPos;
+  }
+  volantis.scroll.scrollHeight = function () {
+    return Math.max(
+      document.body.scrollHeight,
+      document.documentElement.scrollHeight,
+    )
+  }
+  volantis.scroll.offsetHeight = function () {
+    return Math.max(
+      document.body.offsetHeight,
+      document.documentElement.offsetHeight,
+      document.body.clientHeight,
+      document.documentElement.clientHeight
+    )
+  }
+  volantis.scroll.progress = function () {
+    return volantis.scroll.getScrollTop() / (volantis.scroll.scrollHeight() - volantis.scroll.offsetHeight())
+  }
+  // 使用 requestAnimationFrame 处理滚动事件
+  // `volantis.scroll.del` 中存储了一个数值, 该数值检测一定时间间隔内滚动条滚动的位移, 数值的检测频率是浏览器的刷新频率. 数值为正数时, 表示向下滚动. 数值为负数时, 表示向上滚动.
+  volantis.scroll.handleScrollEvents = () => {
+    volantis.scroll.lastScrollTop = volantis.scroll.getScrollTop()
+    function loop() {
+      const scrollTop = volantis.scroll.getScrollTop();
+      if (volantis.scroll.lastScrollTop !== scrollTop) {
+        volantis.scroll.del = scrollTop - volantis.scroll.lastScrollTop;
+        volantis.scroll.lastScrollTop = scrollTop;
+        // if (volantis.scroll.del > 0) {
+        //   console.log("向下滚动");
+        // } else {
+        //   console.log("向上滚动");
+        // }
+        // 注销过期的unengine未滚动事件
+        volantis.scroll.unengine.list = []
+        volantis.scroll.engine.start();
+      } else {
+        volantis.scroll.unengine.start();
+      }
+      volantis.requestAnimationFrame(loop)
+    }
+    volantis.requestAnimationFrame(loop)
+  }
+  volantis.scroll.handleScrollEvents()
+  volantis.scroll.ele = null;
+  // 触发页面滚动至目标元素位置
+  volantis.scroll.to = (ele, option = {}) => {
+    if (!ele) return;
+    volantis.scroll.ele = ele;
+    // 默认配置
+    opt = {
+      top: ele.getBoundingClientRect().top + document.documentElement.scrollTop,
+      behavior: "smooth"
+    }
+    // 定义配置
+    if ("top" in option) {
+      opt.top = option.top
+    }
+    if ("behavior" in option) {
+      opt.behavior = option.behavior
+    }
+    if ("addTop" in option) {
+      opt.top += option.addTop
+    }
+    if (!("observerDic" in option)) {
+      option.observerDic = 100
+    }
+    // 滚动
+    window.scrollTo(opt);
+    // 监视器
+    // 监视并矫正元素滚动到指定位置
+    // 用于处理 lazyload 引起的 cls 导致的定位失败问题
+    // option.observer = false
+    if (option.observer) {
+      setTimeout(() => {
+        if (volantis.scroll.ele != ele) {
+          return
+        }
+        volantis.scroll.unengine.push(() => {
+          let me = ele.getBoundingClientRect().top
+          if (!(me >= -option.observerDic && me <= option.observerDic)) {
+            volantis.scroll.to(ele, option)
+          }
+          volantis.scroll.unengine.remove("unengineObserver")
+        }, "unengineObserver")
+      }, 1000)
+    }
+  }
+  /********************** Content Visibility ********************************/
+  // 见 source/css/first.styl 如果遇到任何问题 删除 .post-story 即可
+  // 一个元素被声明 content-visibility 属性后 如果元素不在 viewport 中 浏览器不会计算其后代元素样式和属性 从而节省 Style & Layout 耗时
+  // content-visibility 的副作用: 锚点失效 等等(实验初期 暂不明确), 使用此方法清除样式
+  volantis.cleanContentVisibility = () => {
+    if (document.querySelector(".post-story")) {
+      console.log("cleanContentVisibility");
+      document.querySelectorAll(".post-story").forEach(e => {
+        e.classList.remove("post-story")
+      })
+    }
+  }
+  /******************************************************************************/
+  /******************************************************************************/
+  /******************************************************************************/
+  //图像加载出错时的处理
+  function errorImgAvatar(img) {
+    img.src = "https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/avatar/round/3442075.svg";
+    img.onerror = null;
+  }
+  function errorImgCover(img) {
+    img.src = "https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/cover/76b86c0226ffd.svg";
+    img.onerror = null;
+  }
+  /******************************************************************************/
+</script>
+
+<script>
+  window.pdata={}
+  pdata.ispage=true;
+  pdata.commentPath="";
+  pdata.commentPlaceholder="";
+  pdata.commentConfig={};
+  volantis.GLOBAL_CONFIG ={
+    root: '/',
+    debug: "env",
+    default: {"avatar":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/avatar/round/3442075.svg","link":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/link/8f277b4ee0ecd.svg","cover":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/cover/76b86c0226ffd.svg","image":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/image/2659360.svg"},
+    lastupdate: new Date(1797624040905),
+    cdn: {
+      izitoast_css: 'https://unpkg.com/izitoast@1.4.0/dist/css/iziToast.min.css',
+      izitoast_js: 'https://unpkg.com/izitoast@1.4.0/dist/js/iziToast.min.js',
+      fancybox_css: 'https://unpkg.com/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css',
+      fancybox_js: 'https://unpkg.com/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js'
+    },
+    sidebar: {
+      for_page: ["blogger","category","tagcloud","donate"],
+      for_post: ["toc"],
+      webinfo: {
+        lastupd: {
+          enable: true,
+          friendlyShow: true
+        },
+        runtime: {
+          data: "2020/01/01",
+          unit: "天"
+        }
+      }
+    },
+    plugins: {
+      message: {"enable":true,"icon":{"default":"fa-solid fa-info-circle light-blue","quection":"fa-solid fa-question-circle light-blue"},"time":{"default":5000,"quection":20000},"position":"topRight","transitionIn":"bounceInLeft","transitionOut":"fadeOutRight","titleColor":"var(--color-text)","messageColor":"var(--color-text)","backgroundColor":"var(--color-card)","zindex":2147483647,"copyright":{"enable":true,"title":"知识共享许可协议","message":"请遵守 CC BY-NC-SA 4.0 协议。","icon":"far fa-copyright light-blue"},"aplayer":{"enable":true,"play":"fa-solid fa-play","pause":"fa-solid fa-pause"},"rightmenu":{"enable":true,"notice":true}},
+      
+      
+    },
+    search: {
+      
+
+      
+        dataPath: (("/" || "/").endsWith("/") ? "/" || "/" : "//" || "/") + "content.json",
+      
+
+      
+    },
+    languages: {
+      
+        search: {
+          hits_empty: "We didn't find any results for the search: ${query}.",
+          hits_stats: "${hits} results found in ${time} ms",
+        }
+      
+    }
+  }
+</script>
+  <!-- import head_end begin -->
+  <!-- import head_end end -->
+  <!-- Custom Files headEnd begin-->
+  
+  <!-- Custom Files headEnd end-->
+</head>
+  <body itemscope itemtype="https://schema.org.cn/WebPage">
+    
+    <header itemscope itemtype="https://schema.org.cn/WPHeader" id="l_header" class="l_header auto shadow floatable blur " style='opacity: 0' >
+  <div class='container'>
+  <div id='wrapper'>
+    <div class='nav-sub'>
+      <p class="title"></p>
+      <ul class='switcher nav-list-h m-phone'>
+        <li><a id="s-comment" class="fa-solid fa-comments fa-fw" target="_self" title="comment"></a></li>
+        
+          <li><a id="s-toc" class="s-toc fa-solid fa-list fa-fw" target="_self" title="toc"></a></li>
+        
+      </ul>
+    </div>
+		<div class="nav-main">
+      
+        
+        <a class="title flat-box" target="_self" href='/'>
+          
+            <img no-lazy class='logo' src='https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/Logo-NavBar@3x.png'/>
+          
+          
+          
+        </a>
+      
+
+			<div class='menu navigation'>
+				<ul class='nav-list-h m-pc'>
+          
+          
+          
+            
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/" title="Blog"
+                  
+                  
+                  
+                    active-action="action-home"
+                  >
+                  <i class='fa-solid fa-rss fa-fw'></i>Blog
+                </a>
+                
+              </li>
+            
+          
+          
+            
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/categories/" title="Categories"
+                  
+                  
+                  
+                    active-action="action-categories"
+                  >
+                  <i class='fa-solid fa-folder-open fa-fw'></i>Categories
+                </a>
+                
+              </li>
+            
+          
+          
+            
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/tags/" title="Tags"
+                  
+                  
+                  
+                    active-action="action-tags"
+                  >
+                  <i class='fa-solid fa-tags fa-fw'></i>Tags
+                </a>
+                
+              </li>
+            
+          
+          
+            
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/friends/" title="Friends"
+                  
+                  
+                  
+                    active-action="action-friends"
+                  >
+                  <i class='fa-solid fa-link fa-fw'></i>Friends
+                </a>
+                
+              </li>
+            
+          
+          
+            
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/about/" title="About"
+                  
+                  
+                  
+                    active-action="action-about"
+                  >
+                  <i class='fa-solid fa-info-circle fa-fw'></i>About
+                </a>
+                
+              </li>
+            
+          
+          
+            
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/en/" title="En"
+                  
+                  
+                  
+                    active-action="action-en"
+                  >
+                  <i class='fa-solid fa-language fa-fw'></i>En
+                </a>
+                
+              </li>
+            
+          
+          
+            
+            
+              <li>
+                <a class="menuitem flat-box header toggle-mode-btn">
+                  <i class='fa-solid fa-moon fa-fw'></i>Dark
+                </a>
+              <li>
+            
+          
+          
+				</ul>
+			</div>
+      
+      <div class="m_search">
+        <form name="searchform" class="form u-search-form">
+          <i class="icon fa-solid fa-search fa-fw"></i>
+          <input type="text" class="input u-search-input" placeholder="Search..." />
+        </form>
+      </div>
+      
+
+			<ul class='switcher nav-list-h m-phone'>
+				
+					<li><a class="s-search fa-solid fa-search fa-fw" target="_self" title="search"></a></li>
+				
+				<li>
+          <a class="s-menu fa-solid fa-bars fa-fw" target="_self" title="menu"></a>
+          <ul class="menu-phone list-v navigation white-box">
+            
+              
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/" title="Blog"
+                  
+                  
+                  
+                    active-action="action-home"
+                  >
+                  <i class='fa-solid fa-rss fa-fw'></i>Blog
+                </a>
+                
+              </li>
+            
+          
+            
+              
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/categories/" title="Categories"
+                  
+                  
+                  
+                    active-action="action-categories"
+                  >
+                  <i class='fa-solid fa-folder-open fa-fw'></i>Categories
+                </a>
+                
+              </li>
+            
+          
+            
+              
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/tags/" title="Tags"
+                  
+                  
+                  
+                    active-action="action-tags"
+                  >
+                  <i class='fa-solid fa-tags fa-fw'></i>Tags
+                </a>
+                
+              </li>
+            
+          
+            
+              
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/friends/" title="Friends"
+                  
+                  
+                  
+                    active-action="action-friends"
+                  >
+                  <i class='fa-solid fa-link fa-fw'></i>Friends
+                </a>
+                
+              </li>
+            
+          
+            
+              
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/about/" title="About"
+                  
+                  
+                  
+                    active-action="action-about"
+                  >
+                  <i class='fa-solid fa-info-circle fa-fw'></i>About
+                </a>
+                
+              </li>
+            
+          
+            
+              
+            
+              <li>
+                <a class="menuitem flat-box faa-parent animated-hover"
+                href="/en/" title="En"
+                  
+                  
+                  
+                    active-action="action-en"
+                  >
+                  <i class='fa-solid fa-language fa-fw'></i>En
+                </a>
+                
+              </li>
+            
+          
+            
+              
+            
+              <li>
+                <a class="menuitem flat-box header toggle-mode-btn">
+                  <i class='fa-solid fa-moon fa-fw'></i>Dark
+                </a>
+              <li>
+            
+          
+            
+          </ul>
+        </li>
+			</ul>
+
+      <!-- Custom Files header begin -->
+      
+      <!-- Custom Files header end -->
+		</div>
+	</div>
+  </div>
+</header>
+
+    <div id="l_body">
+      <div id="l_cover">
+  
+    
+      <div class="cover-wrapper post dock" id='half'>
+        
+  <div id="parallax-window"></div>
+
+<div class='cover-body'>
+  <div class='top'>
+    
+    
+      <p class="title">Archer's blog</p>
+    
+    
+  </div>
+  <div class='bottom'>
+    <div class='menu navigation'>
+      <div class='list-h'>
+        
+          
+            <a href="/"
+              
+              
+              active-action="action-home">
+              <img src='/images/nav/blog.svg'><p>Blog</p>
+            </a>
+          
+            <a href="/categories/"
+              
+              
+              active-action="action-categories">
+              <img src='/images/nav/categories.svg'><p>Categories</p>
+            </a>
+          
+            <a href="/tags/"
+              
+              
+              active-action="action-tags">
+              <img src='/images/nav/tags.svg'><p>Tags</p>
+            </a>
+          
+            <a href="/friends/"
+              
+              
+              active-action="action-friends">
+              <img src='/images/nav/friends.svg'><p>Friends</p>
+            </a>
+          
+            <a href="/about/"
+              
+              
+              active-action="action-about">
+              <img src='/images/nav/about.svg'><p>About</p>
+            </a>
+          
+            <a href="/en/"
+              
+              
+              active-action="action-en">
+              <img src='/images/nav/language.svg'><p>English</p>
+            </a>
+          
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+    
+  
+</div>
+
+      <div id="safearea">
+        <div class="body-wrapper">
+          
+<div id="l_main" class=''>
+  <article itemscope itemtype="https://schema.org.cn/Article" class="article post white-box reveal md shadow floatable blur article-type-post" id="post" itemscope itemprop="blogPost">
+  <link itemprop="mainEntityOfPage" href="https://archerui.github.io/2026/03/31/AI/大语言模型-Large-Language-Model/">
+  <span hidden itemprop="publisher" itemscope itemtype="https://schema.org.cn/Organization">
+    <meta itemprop="name" content="Hexo">
+  </span>
+  <span hidden itemprop="post" itemscope itemtype="https://schema.org.cn/Post">
+    <meta itemprop="name" content="Hexo">
+    <meta itemprop="description" content="hi">
+  </span>
+  
+
+
+  
+    <span hidden>
+      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+    </span>
+  
+  <div class="article-meta" id="top">
+    
+    
+    
+      <h1 class="title" itemprop="name headline">
+        大语言模型 Large Language Model
+      </h1>
+      <div class='new-meta-box'>
+        
+          
+            
+  
+  
+  
+  <div class='new-meta-item category'>
+    <i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i>
+    <a class="category-link" href="/categories/AI/">AI</a>
+    
+      <span hidden itemprop="about" itemscope itemtype="https://schema.org.cn/Thing">
+        <a href="/categories/AI/" itemprop="url"><span itemprop="name">AI</span></a>
+      </span>
+    
+  </div>
+  
+
+
+
+          
+        
+          
+            
+  
+  
+  
+  <div class="new-meta-item meta-tags"><a class="tag" href="/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/" rel="nofollow"><i class="fa-solid fa-hashtag fa-fw" aria-hidden="true"></i><p>大语言模型</p></a></div> <div class="new-meta-item meta-tags"><a class="tag" href="/tags/Large-Language-Model/" rel="nofollow"><i class="fa-solid fa-hashtag fa-fw" aria-hidden="true"></i><p>Large Language Model</p></a></div>
+  <span hidden itemprop="keywords">大语言模型 Large Language Model</span>
+  
+
+
+          
+        
+          
+            <div class="new-meta-item date" itemprop="dateModified" datetime="2026-12-18T20:26:21+01:00">
+  <a class='notlink'>
+    <i class="fa-solid fa-edit fa-fw" aria-hidden="true"></i>
+    <p>Last UpdatedDec 18, 2026</p>
+  </a>
+</div>
+
+          
+        
+          
+            
+
+
+<div class="new-meta-item browse">
+  <a class='notlink'>
+    <p>
+      <i class="fa-solid fa-eye fa-fw" aria-hidden="true"></i>
+      
+      <span id="busuanzi_page_pv">
+        <i class="fa-solid fa-loader fa-spin fa-fw" aria-hidden="true"></i>
+      </span>
+        
+      <span>次浏览</span>
+    </p>
+  </a>
+</div>
+
+
+          
+        
+        <!-- Custom Files topMeta begin-->
+        
+        <!-- Custom Files topMeta end-->
+      </div>
+    
+  </div>
+
+
+  <div id="layoutHelper-page-plugins"></div>
+  <div id="post-body" itemprop="articleBody">
+    <h2 id="Basics"><a href="#Basics" class="headerlink" title="Basics"></a>Basics</h2><h3 id="判别式-vs-生成式模型"><a href="#判别式-vs-生成式模型" class="headerlink" title="判别式 vs. 生成式模型"></a>判别式 vs. 生成式模型</h3><p><strong>三种模型类型：</strong></p>
+<ul>
+<li><p><strong>判别式模型（Discriminative Model）</strong> 学习 p(y|x)，即给定数据x，预测标签y的概率。比如给一张猫的图片，模型输出”猫”的概率高于”狗”。所有可能的标签在概率空间中相互竞争。缺陷很明显：因为输入x本身不参与竞争，模型无法拒绝不合理的输入——比如给它一张猴子图片（不在训练标签中），它仍然会强行给出”猫”或”狗”的概率，因为它根本不知道这张图”不太可能出现”。</p>
+</li>
+<li><p><strong>生成式模型（Generative Model）</strong> 学习 p(x)，即学习训练数据中每种输入的出现概率。所有可能的输入互相竞争概率质量。优点是可以拒绝不合理输入（直接给它赋极低概率），但代价是需要对数据有极深的理解——比如”猫坐在篮子里”的概率，应该高于”猴子在办公室”。</p>
+</li>
+<li><p><strong>条件生成式模型（Conditional Generative Model）</strong> 学习 p(x|y)，在给定标签y的条件下生成数据x。例如，给定”猫”这个标签，生成一张猫的图片。每个标签都会在自己的概率空间内引发竞争。</p>
+</li>
+</ul>
+<p><strong>Bayes’ Rule的桥梁作用：</strong> 三种模型通过贝叶斯公式相互关联：</p>
+<script type="math/tex; mode=display">
+p(x \mid y) = \frac{p(y \mid x)}{p(y)} \cdot p(x)</script><p>其中p(x|y)是条件生成模型，p(y|x)是判别模型，p(x)是生成模型，p(y)是标签先验。在理论上它们可以互推，但现代深度学习通常直接通过训练近似这些关系，而非手动组合。</p>
+<h4 id="定义语言模型"><a href="#定义语言模型" class="headerlink" title="定义语言模型"></a>定义语言模型</h4><p><strong>传统NLP的局限：</strong> 过去的NLP系统通常只针对单一任务优化——比如情感分析、垃圾邮件检测、文本分类。这些大多是判别式任务，模型只学习 p(y|x)，在特定任务上表现很好，但超出该任务范围就束手无策，也不需要真正”理解”语言结构。</p>
+<p><strong>LLM的核心：下一个token预测</strong></p>
+<p>从单步来看，预测下一个词是<strong>判别式</strong>的：给定上下文x，在词表中所有词语之间分配概率，选出最可能的下一个词。例如 p(“quick” | “The”)。</p>
+<p>但从整体来看，LLM是<strong>生成式</strong>的。它通过自回归（autoregressive）方式逐步生成整个序列，每一步都依赖前面所有已生成的token：</p>
+<script type="math/tex; mode=display">
+p(x_0,x_1,...,x_t) = \Pi \ p(x_t \mid x_0,x_1,...,x_{t-1})</script><p>这其实是在学习一个关于整个文本序列的<strong>联合概率分布</strong>，本质上是生成式模型。</p>
+<p><strong>条件生成才是实际使用方式：</strong> 在实践中，我们不会让模型凭空生成文本，而是给它一个<strong>prompt（提示词）</strong>作为条件，模型在此基础上继续生成：</p>
+<script type="math/tex; mode=display">
+p(x \mid y) = \Pi \ p(x_t \mid y, x<t)</script><p>这里prompt <code>y</code>充当了”标签”的角色。这也意味着，通过巧妙设计prompt，我们甚至可以用这个条件生成模型来完成判别式任务（比如情感分析）。</p>
+<p><strong>什么叫”Large”？</strong> 这个定义并不精确，而是随时代演变的共识：</p>
+<ul>
+<li>最初指大到无法放入单张消费级GPU</li>
+<li>后来指出现了”涌现能力”（emergent behaviors）的规模</li>
+<li>现在”大”既指参数量，也指训练数据量（万亿级token）</li>
+</ul>
+<h3 id="LLM发展的关键里程碑"><a href="#LLM发展的关键里程碑" class="headerlink" title="LLM发展的关键里程碑"></a>LLM发展的关键里程碑</h3><p><strong>1. Few-Shot Learning（2020）</strong> 以GPT-3为代表，发现无需更新模型权重，只需在context window中提供任务描述和示例，模型就能完成新任务。分为零样本（zero-shot）、单样本（one-shot）和少样本（few-shot）三种形式。这一发现虽然如今已是基础常识，但它奠定了RAG等现代技术的基础。</p>
+<p><strong>2. 指令微调与对齐（2021/2022）</strong> 原始预训练模型只是”自动补全引擎”，并不能按照人类意图工作。通过RLHF（人类反馈强化学习）等技术进行指令微调，以InstructGPT、FLAN、ChatGPT为代表，使模型真正能够理解并执行自然语言指令，成为今天人机交互的标准范式。</p>
+<p><strong>3. 多模态与多语言（2022/2023）</strong> 模型能力从纯英文文本扩展到图像、音频等多种模态。早期方案是为文本模型附加独立的视觉/音频编码器，而”原生多模态”方案则让单一模型直接将图像像素和音频波形作为token处理。GPT-4V、早期Gemini、Flamingo是代表性工作。如今前沿模型默认就是全模态（omni-modal）的。</p>
+<p><strong>4. RAG检索增强生成（2023）</strong> 解决LLM知识陈旧和幻觉问题：在生成答案前先从外部数据库检索相关内容作为上下文。如今已是绝大多数工业应用的标准方案，并带动了向量数据库、OCR等周边技术的发展，也推动LLM训练重心从”记忆更多知识”转向”长上下文处理能力”。</p>
+<p><strong>5. AI Agent与工具调用（2024）</strong> 让模型不仅能”说”，还能”做”——调用API、执行代码、浏览网页等。核心是”感知→推理→行动→反思”的智能体循环。早期的热炒是全自主循环，现在行业更关注可靠的、确定性的函数调用，是B2B AI应用的主要商业驱动力。</p>
+<p><strong>6. 推理模型（2025）</strong> 发现在正式回答前生成大量”思考token”可以大幅提升复杂任务表现（chain-of-thought）。代表性实现是在prompt后插入<code>&lt;think&gt;</code>标签，模型在<code>&lt;/think&gt;</code>之前自由生成推理过程，最终答案才展示给用户。这是目前的技术前沿，推动了”推理时计算扩展”的范式转变。</p>
+<h2 id="The-Standard-Transformer"><a href="#The-Standard-Transformer" class="headerlink" title="The Standard Transformer"></a>The Standard Transformer</h2><h3 id="Tokenization-amp-Embeddings（分词与嵌入）"><a href="#Tokenization-amp-Embeddings（分词与嵌入）" class="headerlink" title="Tokenization &amp; Embeddings（分词与嵌入）"></a>Tokenization &amp; Embeddings（分词与嵌入）</h3><p><strong>为什么需要Tokenization？</strong></p>
+<p>机器无法直接处理文字，需要把文本切成离散的基本单位（token）。切法有三种粒度：字符级（最细，序列最长）、词级（最粗，序列最短）、子词级（折中，现代LLM普遍使用）。</p>
+<p><strong>从token到向量：Embedding矩阵</strong></p>
+<p>切好的每个token都有一个唯一的整数ID，通过查表从一个大矩阵（Embedding Matrix）中取出对应的向量。这个矩阵的尺寸是<strong>词表大小 × 嵌入维度</strong>，是模型训练的参数之一。关键在于，这些向量不是随机的——训练后相近语义的词会自动聚拢在向量空间中。经典例子就是 King - Man + Woman ≈ Queen，语义关系被几何关系编码了进去。</p>
+<p><strong>词表大小的权衡</strong></p>
+<p>词表越大，每个词被表示为更少的token，处理效率更高；但词表矩阵本身就更大，占用更多参数。对于小模型来说，嵌入矩阵可能占总参数的10%以上，所以有时会共享输入嵌入和输出层的参数（embedding sharing）来节省。大模型通常不需要这么做。</p>
+<p><strong>BPE（Byte-Pair Encoding）算法</strong></p>
+<p>现代最常用的分词算法。核心思想：从字符级出发，反复把最高频的相邻字符对合并成一个新token，直到达到目标词表大小。结果是高频词通常是整词，低频或罕见词则被拆成有意义的子词。这使得模型能处理训练时没见过的词，而不是完全不认识。</p>
+<p><strong>多语言问题</strong></p>
+<p>一个在英文语料上训练的tokenizer，遇到阿拉伯语时会非常低效——同样一段文字，英文可能20个token，阿拉伯语可能120个token。这直接导致非英语语言的模型处理成本更高、能力更弱。解决办法是用多语言数据训练专用tokenizer，但这又面临鸡生蛋的问题：好的tokenizer需要好的数据配比，但找到最优数据配比又需要好的tokenizer。</p>
+<h3 id="Positional-Encodings（位置编码）"><a href="#Positional-Encodings（位置编码）" class="headerlink" title="Positional Encodings（位置编码）"></a>Positional Encodings（位置编码）</h3><p><strong>为什么需要位置编码？</strong></p>
+<p>Transformer的核心运算（注意力）本质上是<strong>无序</strong>的——它把所有token的embedding加权求和，跟顺序无关。”阿根廷打败了法国”和”法国打败了阿根廷”会产生完全相同的输入表示！所以必须额外告诉模型每个token的位置。</p>
+<p><strong>绝对位置编码（APE，Absolute Position Embeddings）</strong></p>
+<p>最简单的方法：每个位置（1, 2, 3…）对应一个学习到的向量，直接加到token embedding上。缺点很明显：训练时见过的最大长度是上限，超过就无法泛化。</p>
+<p><strong>旋转位置编码（RoPE，Relative Positional Embeddings）</strong></p>
+<p>更现代的方案，大多数当前主流模型使用。核心思想：与其直接给每个位置一个向量，不如把位置信息编码成<strong>旋转角度</strong>，直接注入到注意力计算中。这样模型关注的是两个token之间的<strong>相对距离</strong>，而不是绝对位置编号。比如token5和token8之间永远相差3，无论它们出现在序列的什么位置。</p>
+<p>实践中，标准RoPE的旋转频率是固定的，训练时序列短，推理时序列长就会出问题。解决方案包括：调整基础频率（ABF，Adjusted Base Frequency，让旋转变慢，能看更远）、YaRN（不同维度用不同缩放比例）等。</p>
+<p><strong>DRoPE：结合两者优点</strong></p>
+<p>有趣的新方案：先用普通RoPE训练（收敛快），训练完之后把位置编码<strong>丢掉</strong>，再做一个短暂的微调。让模型在训练时享受位置编码的便利，推理时依靠内部学到的结构来处理任意长度。实验显示比RoPE+YaRN在超长上下文中表现更好。</p>
+<h3 id="Layer-Normalization（层归一化）"><a href="#Layer-Normalization（层归一化）" class="headerlink" title="Layer Normalization（层归一化）"></a>Layer Normalization（层归一化）</h3><p><strong>为什么需要归一化？</strong></p>
+<p>深层网络训练时，激活值容易出现数值不稳定——有的层数值爆炸，有的梯度消失，模型根本无法收敛。归一化的作用就是把每一层的输出拉回正常范围。</p>
+<p><strong>BatchNorm vs. LayerNorm</strong></p>
+<p>图像模型常用BatchNorm（跨batch内同位置的样本做归一化），但文本序列长度不固定，padding会污染统计量，所以序列模型改用<strong>LayerNorm</strong>——对每个token自己的embedding维度做归一化，完全独立，跟batch里其他样本无关。</p>
+<p><strong>Pre-LN vs. Post-LN</strong></p>
+<p>归一化放在残差块的前面还是后面影响很大。原始Transformer用Post-LN（先做注意力/FFN，再归一化再加残差），但深层网络训练时梯度容易消失。现代LLM普遍用<strong>Pre-LN</strong>（先归一化，再做计算，直接加到残差流上），梯度更稳定，可以训练更深的网络。</p>
+<p><strong>RMSNorm</strong></p>
+<p>LayerNorm的简化版，去掉了均值中心化步骤，只按向量的均方根来缩放。计算更快，实验表明效果相当甚至更好。Llama系列等主流模型都在使用。</p>
+<h3 id="Self-Attention-amp-Masking（自注意力与掩码）"><a href="#Self-Attention-amp-Masking（自注意力与掩码）" class="headerlink" title="Self-Attention &amp; Masking（自注意力与掩码）"></a>Self-Attention &amp; Masking（自注意力与掩码）</h3><p>注意力机制的核心公式：</p>
+<script type="math/tex; mode=display">
+\text{Attention}(Q,K,V) = \text{softmax}(QK^T/\sqrt{d_k})V</script><p>其中</p>
+<script type="math/tex; mode=display">
+\text{softmax}(x_i)= \frac{e^{x_i}}{\sum_i e^{x_i}}</script><p>按行向量计算。</p>
+<p>三个矩阵Q（Query）、K（Key）、V（Value）都从同一个输入X变换而来（自注意力的”自”就在这里）。</p>
+<p>如何理解：每个token用Q问”我关心什么”，用K说”我能提供什么”，Q和K的点积衡量相关性，然后按相关性对V加权求和，得到该token整合了全局上下文后的新表示。除以$\sqrt{d_k}$是为了防止点积数值太大导致softmax饱和。</p>
+<p><strong>Multi-Head Attention（多头注意力）</strong></p>
+<p>单头注意力就是一次QKV计算：给定输入X，算出Q、K、V三个矩阵，然后：</p>
+<blockquote>
+<p>Attention(Q, K, V) = softmax(QKᵀ / √dₖ) · V</p>
+</blockquote>
+<p>这个操作的结果是：每个token综合了序列中所有其他token的信息，得到一个新的表示向量。</p>
+<p>问题在于，这一次计算只能捕捉<strong>一种类型</strong>的关系。比如对于句子”The cat sat on the mat because it was tired”，”it”这个词既需要理解它指代的是”cat”（语义关系），也需要理解它在句子中的语法位置，还可能需要理解”tired”和”cat”之间的因果关系。一个注意力头同时要学这么多不同性质的关系，能力有限。</p>
+<p>Multi-Head Attention的解决方案非常直观：<strong>并行跑多个注意力头，每个头独立学习不同类型的关系，最后把结果合并。</strong></p>
+<p>具体做法：假设模型维度是 d_model = 512，用 h = 8 个头，那么每个头的维度是 d_k = 512 / 8 = 64。每个头 i 有自己独立的参数矩阵 W^Q_i、W^K_i、W^V_i，把输入X投影到64维空间，然后各自独立做注意力计算，得到各自的输出 Z_i。8个头的输出全部拼接成一个$[n \times 512]$的矩阵，再经过一个输出投影矩阵 W^O 变换回 d_model 维度。</p>
+<p><strong>不同的头在学什么？</strong></p>
+<p>研究者通过可视化注意力权重发现，不同头确实自发地学会了不同的模式。有的头专门关注相邻词（局部语法结构），有的头专门追踪代词指代（”it”→”cat”），有的头关注动词和其主语之间的关系，有的头甚至学会了某种长距离依存关系。这些都是<strong>自发涌现</strong>的，没有人明确告诉某个头去学什么。</p>
+<p><strong>参数量的变化</strong></p>
+<p>多头注意力和单头注意力的参数量实际上是<strong>相同</strong>的。因为虽然分成了8个头，但每个头的维度缩小了8倍，总的矩阵大小不变。多头的意义不在于增加参数，而在于让这些参数能够并行学习多种不同的特征。</p>
+<p>不同的”头”可以关注不同类型的关系（比如一个头关注语法，另一个头关注语义）。实现上就是把嵌入维度分成h份，每份独立做注意力，最后拼起来。</p>
+<p><strong>因果掩码（Causal Masking）</strong></p>
+<p>LLM生成文本时，当前token不能”看到”未来的token（否则训练时相当于作弊）。实现方法是在注意力分数矩阵中，把右上角（未来位置）设为负无穷，softmax之后这些位置的权重就变成0，等于完全屏蔽。</p>
+<p><strong>长上下文的注意力优化</strong></p>
+<p>全注意力的计算量是$O(n^2)$，序列翻倍计算量翻四倍，代价极高。PPT介绍了几种近似方案：分块注意力（把序列切段，段内做注意力，O(m·k²)）、滑动窗口注意力（每个token只看最近N个token）、双块注意力DCA（结合块内和跨块，兼顾局部和一定范围的全局）。还有一个有趣的发现叫<strong>Attention Sink</strong>——模型会对最开头的几个token给出异常高的注意力权重，作为”锚点”，这是模型自发涌现的行为，不是设计出来的。</p>
+<h3 id="Feed-Forward-Layers（前馈层）"><a href="#Feed-Forward-Layers（前馈层）" class="headerlink" title="Feed-Forward Layers（前馈层）"></a>Feed-Forward Layers（前馈层）</h3><p>在Transformer的每一层中，注意力之后紧跟着一个FFN。这两个组件分工明确：</p>
+<ul>
+<li><strong>注意力</strong>：在token之间传递信息（”我要聚合哪些其他位置的信息”）</li>
+<li><strong>FFN</strong>：在每个token内部做特征变换（”我要对聚合来的信息做什么处理”）</li>
+</ul>
+<p>FFN对每个token<strong>独立</strong>处理，不同token之间不互相影响。这和注意力的”全局交互”形成了互补。</p>
+<p><strong>FFN的结构</strong></p>
+<p>标准两层结构：</p>
+<script type="math/tex; mode=display">
+\text{FFN}(x) = W_2 \cdot \sigma (W_1 x + b_1) + b_2</script><p>其中 W₁ 把维度从 d_model 扩展到 d_ff（通常是4倍，比如512→2048），σ是非线性激活函数，W₂ 再压缩回 d_model。</p>
+<p>为什么要先扩展再压缩？这个”瓶颈”结构让模型有机会在高维空间中做复杂的特征组合，然后再提炼回有用的表示。有研究认为FFN实际上充当了一种”知识存储”的角色，模型记忆的事实性知识（比如”巴黎是法国的首都”）很大程度上就存储在FFN的权重里。</p>
+<p><strong>激活函数的演变</strong></p>
+<p>早期用ReLU，现在主流是GELU或SiLU，它们的输出更平滑，梯度也更好传导。还有一种叫GLU（门控线性单元）的变体，用两条并行路径相乘来控制信息流，Llama等模型在用。</p>
+<p><strong>MoE的动机</strong></p>
+<p>标准FFN有个问题：不管输入是什么，<strong>所有参数都参与计算</strong>。处理一个简单的标点符号和处理一个复杂的技术术语，调动的计算量完全一样，非常浪费。</p>
+<p>这就引出了Mixture of Experts（MoE）：把一个大FFN替换成N个小型FFN（专家），每次只激活其中k个。对于简单token，路由器可以选择能力刚好够用的专家；对于复杂token，选择更专业的专家。总参数量增大了（更强的表达能力），但每次实际计算量不变（只激活少数专家）。</p>
+<p>主要挑战是<strong>负载均衡</strong>：如果路由器总是把大部分token发给同几个专家，其他专家闲置，计算资源浪费，而且被过度使用的专家也容易过拟合。解决方案包括辅助损失（在训练目标中加入让流量均匀分布的惩罚项）和bias-based无损平衡（动态调整每个专家的分数偏置，用得少的加分，用得多的减分）。</p>
+<h3 id="标准Transformer架构总结"><a href="#标准Transformer架构总结" class="headerlink" title="标准Transformer架构总结"></a>标准Transformer架构总结</h3><p>所有组件组合起来就是完整的Transformer。</p>
+<p>主要有两种变体：</p>
+<ul>
+<li><p><strong>Encoder-Decoder架构</strong>（原始论文，Attention is All You Need）：编码器处理输入序列（双向注意力），解码器生成输出序列（因果注意力+cross-attention连接编码器），适合翻译、摘要等任务。</p>
+</li>
+<li><p><strong>Decoder-Only架构</strong>（GPT系列，ChatGPT，现代主流LLM）：去掉编码器，只保留解码器，输入和输出都走同一条路。流程是：输入tokens → 加位置编码 → N个解码器块（每块：LayerNorm → Masked Self-Attention → 残差 → LayerNorm → FFN → 残差）→ 线性层 → Softmax → 输出下一个token的概率分布。</p>
+</li>
+</ul>
+<p><strong>最后：Temperature与采样</strong></p>
+<p>模型输出的是词表上的概率分布，如何从中采样决定了输出风格。Temperature参数T控制分布的”锐利程度”：T<1使分布更集中（更确定、更保守）；T>1使分布更平坦（更随机、更有创意）；T=0等价于argmax，每次选概率最高的词——但有趣的是，即使T=0，生成结果也可能不完全确定，</p>
+<h3 id="Encoder-Decoder-架构"><a href="#Encoder-Decoder-架构" class="headerlink" title="Encoder-Decoder 架构"></a>Encoder-Decoder 架构</h3><p><strong>Encoder用双向注意力</strong>——每个token可以同时看到序列中所有其他token，包括它左边的和右边的。</p>
+<p><strong>设计背景</strong></p>
+<p>原始Transformer是为机器翻译设计的，任务结构是：给定源语言句子，生成目标语言句子。这个任务有一个天然的特点——<strong>输入和输出是两个独立的序列</strong>，有明确的”理解阶段”和”生成阶段”之分。Encoder-Decoder架构就是为这种结构量身设计的。</p>
+<p><strong>Encoder的工作</strong></p>
+<p>Encoder的任务是<strong>充分理解输入</strong>。它使用<strong>双向自注意力</strong>——每个token可以同时看到序列中所有其他token，包括它前面的和后面的。比如翻译”I love Paris”时，”love”这个词可以同时看到”I”和”Paris”，从而建立完整的语义表示。</p>
+<p>Encoder由N层相同结构的块堆叠而成，每层包含：多头自注意力 + 残差 + LayerNorm + FFN + 残差 + LayerNorm。最终输出是一组向量，每个向量代表对应输入token在整个上下文中的深层语义表示。</p>
+<p><strong>Decoder的工作</strong></p>
+<p>Decoder的任务是<strong>逐步生成输出</strong>，同时利用Encoder的理解结果。它的结构比Encoder多了一个组件，每层有三个子模块：</p>
+<p>第一个是<strong>Masked Self-Attention</strong>：Decoder只能看到它已经生成的token，不能看到未来的目标token（因果掩码）。这保证了生成时的自回归性质。</p>
+<p>第二个是<strong>Cross-Attention</strong>：这是Encoder和Decoder的连接桥梁，也是这个架构最关键的部分。Query来自Decoder当前的状态，Key和Value来自Encoder的输出。这让Decoder在生成每个词时，可以”回头看”整个源序列，动态决定当前最需要关注源语言的哪个部分。</p>
+<p>第三个是<strong>FFN</strong>：跟Encoder一样，在token内部做特征变换。</p>
+<p><strong>一个具体的翻译例子</strong></p>
+<p>翻译”I love Paris”为”我爱巴黎”时：</p>
+<ul>
+<li>Encoder处理”I love Paris”，得到三个上下文向量</li>
+<li>Decoder先看到特殊的起始token，通过Cross-Attention决定生成”我”（主要关注Encoder中”I”的位置）</li>
+<li>然后看到”我”，生成”爱”（主要关注”love”）</li>
+<li>然后看到”我爱”，生成”巴黎”（主要关注”Paris”）</li>
+<li>最后生成结束符，停止</li>
+</ul>
+<p><strong>适合什么任务</strong></p>
+<p>任何有明确”输入序列→输出序列”映射的任务都适合，包括机器翻译、文本摘要、问答、图片描述生成等。代表模型有T5、BART、早期的谷歌翻译模型。</p>
+<h2 id="Decoder-Only-架构"><a href="#Decoder-Only-架构" class="headerlink" title="Decoder-Only 架构"></a>Decoder-Only 架构</h2><p><strong>Decoder用单向注意力</strong>——每个token只能看到它之前的token（因果掩码）。</p>
+<p><strong>为什么可以去掉Encoder？</strong></p>
+<p>这是一个非常深刻的洞察。既然LLM本质上是条件生成模型 p(x|y)，prompt就是条件y，生成的回答就是x，那能不能把prompt直接当作”已经生成的前缀”，让Decoder自己完成理解和生成？</p>
+<p>答案是可以的。Decoder-Only模型把prompt和回答拼接成一个序列，统一用因果自注意力处理。Decoder足够深的时候，它自己完全有能力理解输入——不需要一个专门的Encoder来做这件事。</p>
+<p><strong>结构</strong></p>
+<p>每个Decoder块的结构（Pre-LN版本，现代主流）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">输入 x</span><br><span class="line">  ↓</span><br><span class="line">LayerNorm</span><br><span class="line">  ↓</span><br><span class="line">Masked Multi-Head Self-Attention</span><br><span class="line">  ↓</span><br><span class="line">残差加 (+ x)</span><br><span class="line">  ↓</span><br><span class="line">LayerNorm</span><br><span class="line">  ↓</span><br><span class="line">FFN</span><br><span class="line">  ↓</span><br><span class="line">残差加</span><br><span class="line">  ↓</span><br><span class="line">输出 x&#x27;</span><br></pre></td></tr></table></figure>
+<p>注意这里<strong>没有Cross-Attention</strong>，因为没有Encoder，也就不需要连接两个序列。整个模型就是N个这样的块叠起来，输入输出都是同一条残差流。</p>
+<p><strong>训练方式</strong></p>
+<p>训练时，输入是整个序列（prompt + 回答），靠因果掩码让每个位置只看到它之前的内容，然后对每个位置预测下一个token。这意味着一次前向传播就能对序列中所有位置同时计算损失，训练效率很高。</p>
+<p><strong>推理方式</strong></p>
+<p>推理时，先输入整个prompt，得到下一个token的概率分布，采样一个token；然后把这个token拼到序列末尾，再次前向传播；重复这个过程直到生成结束符。这就是所谓的<strong>自回归生成</strong>，每次生成一个token，之前生成的内容都作为下一步的上下文。</p>
+<p><strong>KV Cache优化</strong></p>
+<p>纯粹的自回归生成很慢，因为每步都要重新计算所有之前token的Key和Value。实际工程中会把每层的K和V缓存下来，新token来时只需要计算新token自己的Q，然后和缓存的K、V做注意力即可。这是让LLM推理变得可用的关键工程优化。</p>
+<h2 id="高级注意力机制（Advanced-Attention-Mechanisms）"><a href="#高级注意力机制（Advanced-Attention-Mechanisms）" class="headerlink" title="高级注意力机制（Advanced Attention Mechanisms）"></a>高级注意力机制（Advanced Attention Mechanisms）</h2><h3 id="注意力机制的瓶颈-The-Attention-Bottleneck"><a href="#注意力机制的瓶颈-The-Attention-Bottleneck" class="headerlink" title="注意力机制的瓶颈 (The Attention Bottleneck)"></a>注意力机制的瓶颈 (The Attention Bottleneck)</h3><p>标准 Transformer 强大的原因在于它能让每个 Token 与其他所有 Token 产生关联，但这引发了严重的计算和内存问题。</p>
+<ul>
+<li><strong>复杂度高：</strong> 全局注意力的计算复杂度为 $O(n^{2}d_{k})$，内存复杂度为 $O(n^{2})$。对于超长上下文模型，即便是无限算力，仅存储这些矩阵也会耗尽 VRAM。</li>
+<li><strong>训练 vs. 推理的差异：</strong><ul>
+<li><strong>训练阶段</strong>是并行的（一次性处理整个句子），主要瓶颈在于 VRAM 容量，因为反向传播需要存储大量中间激活值。</li>
+<li><strong>推理阶段</strong>是串行的（逐词生成），主要瓶颈在于内存带宽，即每次生成一个词都需要将庞大的权重和数据从内存搬运到计算单元。</li>
+</ul>
+</li>
+<li><strong>KV Cache 困境：</strong> 为了加速推理，系统会缓存历史 Token 的 Key (K) 和 Value (V) 向量以避免重复计算。但缓存大小随上下文长度线性增长，例如对于处理 128k 上下文的 70B 模型，KV Cache 的体积甚至会超过模型权重本身。</li>
+</ul>
+<h3 id="KV-共享与压缩-KV-Sharing-amp-Compression"><a href="#KV-共享与压缩-KV-Sharing-amp-Compression" class="headerlink" title="KV 共享与压缩 (KV-Sharing &amp; Compression)"></a>KV 共享与压缩 (KV-Sharing &amp; Compression)</h3><p>为了缓解 KV Cache 带来的内存压力，PPT 介绍了三种主流的方法：</p>
+<ul>
+<li><strong>MQA (Multi-Query Attention)：</strong> 所有注意力头（Heads）共享同一组 K 和 V，极大地减少了内存带宽消耗，但可能会导致模型容量下降和训练不稳定。</li>
+<li><strong>GQA (Grouped-Query Attention)：</strong> 工业界目前最常用的折中方案。将注意力头分成若干组（通常为 2、4 或 8），组内共享 KV。它在显著压缩缓存的同时，保留了表征的多样性。</li>
+<li><strong>MLA (Multi-Latent Attention)：</strong> 不减少 KV 头的数量，而是将庞大的 KV 张量压缩成一个小维度的潜在向量（Latent vector），并在运行时进行解压。它通过巧妙的矩阵结合，在潜在空间内完成大部分计算，从而大幅节省内存带宽。</li>
+</ul>
+<h3 id="硬件高效与结构化注意力-Hardware-Efficient-amp-Structured-Attention"><a href="#硬件高效与结构化注意力-Hardware-Efficient-amp-Structured-Attention" class="headerlink" title="硬件高效与结构化注意力 (Hardware-Efficient &amp; Structured Attention)"></a>硬件高效与结构化注意力 (Hardware-Efficient &amp; Structured Attention)</h3><p>这一部分重点探讨了如何通过优化底层硬件的内存访问机制或改变数学结构来提升效率。</p>
+<ul>
+<li><strong>PagedAttention (vLLM)：</strong> 借鉴了操作系统的分页内存管理，将 KV Cache 划分为固定大小的“页”进行非连续存储。这消除了内存碎片，使批处理大小提升了 2-5倍。</li>
+<li><strong>FlashAttention 系列：</strong> 它的核心思想在于优化内存 IO 而不是单纯减少计算量。通过将矩阵分块并加载到速度极快的 GPU SRAM 中进行计算，避免了频繁读写较慢的全局显存（HBM），这带来了约 7.6倍 的实际加速，并大幅降低了内存占用。FlashAttention2 进一步优化了序列维度的并行化，解决了计算瓶颈。</li>
+<li><strong>线性与混合注意力：</strong><ul>
+<li><strong>Linear Transformer</strong> 移除了传统的 Softmax 操作，使用核函数映射，将复杂度降为 $O(nd)$，但牺牲了部分精度。</li>
+<li><strong>Lightning Attention</strong> 和 <strong>Gated DeltaNet</strong> 等模型则采用了“块内并行 + 块间循环（RNN式状态更新）”的混合架构，在长上下文中既保证了高效计算又具备较强的状态追踪能力。</li>
+</ul>
+</li>
+</ul>
+<h3 id="稀疏注意力-Sparse-Attention"><a href="#稀疏注意力-Sparse-Attention" class="headerlink" title="稀疏注意力 (Sparse Attention)"></a>稀疏注意力 (Sparse Attention)</h3><p>由于自然语言往往具有局部依赖性，并非所有词都需要进行全局关联，稀疏注意力应运而生。</p>
+<ul>
+<li><strong>块稀疏 (Block Sparse)：</strong><ul>
+<li><strong>Longformer</strong> 采用滑动窗口（关注邻近词）加少量全局 Token 的策略，将复杂度降至 $O(n(w+g)d)$。</li>
+<li><strong>BigBird</strong> 在此基础上加入了少量的随机连接，从图论角度看，这使它成为了理论上的通用近似器。</li>
+</ul>
+</li>
+<li><strong>动态稀疏 (Dynamic Sparse)：</strong> 例如 <strong>Routing Transformer</strong>，它使用局部敏感哈希（LSH）将语义相似的 Token 聚类，仅在簇内计算注意力。但 PPT 提到，其实时聚类的开销往往抵消了稀疏性带来的速度提升。</li>
+<li><strong>原生稀疏注意力 (Native Sparse Attention, NSA)：</strong> 通过将 Token 块压缩成摘要向量，来全局评估哪些块最重要，强制所有注意力头共享这些重要块的内存加载。NSA 结合了压缩掩码、选择掩码和滑动窗口掩码，实现了硬件友好的稀疏计算。</li>
+<li><strong>DeepSeek Sparse Attention：</strong> 专为 MLA 架构设计，通过学习独立的代理向量（Proxy vectors）来进行检索评分，无需完全解压特征即可找到相关上下文块，以极低的额外开销支持了超长上下文的检索。</li>
+</ul>
+<h2 id="数据与评估（Data-amp-Evaluation）"><a href="#数据与评估（Data-amp-Evaluation）" class="headerlink" title="数据与评估（Data &amp; Evaluation）"></a>数据与评估（Data &amp; Evaluation）</h2><h3 id="训练课程设计-Training-Curricula"><a href="#训练课程设计-Training-Curricula" class="headerlink" title="训练课程设计 (Training Curricula)"></a>训练课程设计 (Training Curricula)</h3><p>神经网络并不是静态的数据库，它们具有“可塑性”，往往对最后看到的数据记忆最深。因此，现代大模型不再是一锅端地训练，而是分阶段“上课”：</p>
+<ul>
+<li><strong>预训练 (Pre-Training)：</strong> 目标是“压缩”人类语言和世界知识的统计结构，数据量极大（万亿级 Token），质量相对嘈杂。这一阶段赋予了模型智能的潜力，但行为通常不受控。</li>
+<li><strong>中期训练 (Mid-Training)：</strong> 在基础模型建立后，注入高质量、信息丰富的数据（如教科书、StackOverflow、合成推理链），并进行长上下文扩展训练。模型在这里获得独特的个性和推理能力。</li>
+<li><strong>后训练 (Post-Training)：</strong> 通过监督微调 (SFT) 和强化学习 (RL) 将原始智能转化为特定工具，教导模型遵循格式要求和安全目标。对于主打“推理”的模型，后训练的算力成本甚至可能与预训练相当。</li>
+</ul>
+<h3 id="训练框架-Training-Frameworks"><a href="#训练框架-Training-Frameworks" class="headerlink" title="训练框架 (Training Frameworks)"></a>训练框架 (Training Frameworks)</h3><p>为了在集群上训练庞大的模型，研究人员依赖于不同的分布式训练框架：</p>
+<ul>
+<li><strong>Megatron-LM (NVIDIA)：</strong> 专为英伟达硬件打造，首创了 3D 并行（张量、流水线和数据并行）。性能极其强大，但配置和调试的难度很高。</li>
+<li><strong>DeepSpeed (Microsoft)：</strong> 侧重于显存优化，通过 ZeRO 优化器对状态和梯度进行分片，甚至支持将内存卸载到 CPU RAM，使得在普通硬件上训练大模型成为可能。</li>
+<li><strong>Torch Titan (PyTorch)：</strong> 原生的 PyTorch 分布式训练参考实现，API 具有组合性，代码可读性高，是目前业界追求简洁研究代码库的趋势。</li>
+</ul>
+<h3 id="数据策展与配比-Data-Curation"><a href="#数据策展与配比-Data-Curation" class="headerlink" title="数据策展与配比 (Data Curation)"></a>数据策展与配比 (Data Curation)</h3><p>数据质量直接决定模型上限，现代实验室的核心工作往往不是“找数据”，而是“删数据”。</p>
+<ul>
+<li><strong>各类数据的价值：</strong><ul>
+<li><strong>英文网页数据：</strong> 通用 LLM 的核心，目前极度依赖过滤（去除 SEO 垃圾信息）来提升质量。</li>
+<li><strong>数学数据：</strong> 并非为了让模型变成计算器，而是通过数学证明的纯粹逻辑依赖关系来教授多步推理。</li>
+<li><strong>代码数据：</strong> 代码具有严格的语法和长程依赖，大规模代码训练能显著提升模型在标准测试中的推理表现。</li>
+</ul>
+</li>
+<li><strong>如何科学地配比数据？</strong> 人工猜测配比效率极低，PPT 介绍了三种自动化寻找最佳数据比例的方法：<ul>
+<li><strong>DoReMix：</strong> 通过训练一个小模型找出其“苦手”的领域，然后据此调整全量数据的权重。</li>
+<li><strong>RHO-LOSS：</strong> 在样本级别进行过滤，剔除完全学不会的噪音和太简单的样本，只保留具有学习价值的中间地带。</li>
+<li><strong>RegMix：</strong> 用随机配比训练多个小模型，再用回归模型预测出能达到最低损失的最佳配比。</li>
+</ul>
+</li>
+</ul>
+<h3 id="基准测试与评估-Benchmarks-amp-Evaluation"><a href="#基准测试与评估-Benchmarks-amp-Evaluation" class="headerlink" title="基准测试与评估 (Benchmarks &amp; Evaluation)"></a>基准测试与评估 (Benchmarks &amp; Evaluation)</h3><p>随着模型能力的爆发，如何准确“打分”成了一个巨大的挑战。</p>
+<ul>
+<li><strong>好评估的标准：</strong><ul>
+<li><strong>单调性 (Monotonicity)：</strong> 随着模型训练步数的增加，分数应该稳定上升，而不是上下剧烈波动。</li>
+<li><strong>高信噪比 (SNR)：</strong> 分数的变化应该真实反映能力的提升，而不是随机误差。</li>
+<li>同时需要警惕<strong>数据污染</strong>（测试题不小心被混入训练集）和<strong>饱和</strong>（测试题太简单，模型轻易拿满分）。</li>
+</ul>
+</li>
+<li><strong>自由生成文本的评分方法：</strong><ul>
+<li><strong>传统自动评分：</strong> BLEU、ROUGE 等基于词汇重合度的方法，速度快但难以理解语义。</li>
+<li><strong>采样统计：</strong> 在复杂的推理/数学任务中，通过多次生成取多数决 (maj@n) 或计算通过率 (pass@k) 会更稳健。</li>
+<li><strong>功能性评分：</strong> 测试模型是否严格遵守了格式约束（例如“包含确切的3个项目符号”）。</li>
+<li><strong>人类与 LLM 裁判 (LLM-as-a-Judge)：</strong> 灵活性高但容易带入偏见（比如更偏好冗长的回答、语气自信的错误回答，或特定位置的选项）。</li>
+</ul>
+</li>
+</ul>
+<h2 id="预训练（Pre-Training）"><a href="#预训练（Pre-Training）" class="headerlink" title="预训练（Pre-Training）"></a>预训练（Pre-Training）</h2><h3 id="权重初始化-Weight-Initialization"><a href="#权重初始化-Weight-Initialization" class="headerlink" title="权重初始化 (Weight Initialization)"></a>权重初始化 (Weight Initialization)</h3><p>权重初始化决定了网络能否有效地开始学习，适当的方差能防止梯度消失或爆炸。</p>
+<ul>
+<li><p><strong>Xavier 初始化</strong>：早期的经典方法，通过公式</p>
+<script type="math/tex; mode=display">
+W_{i,j}\sim\mathcal{U}(-\sqrt{\frac{6}{fan\_in+fan\_out}},\sqrt{\frac{6}{fan\_in+fan\_out}})</script><p> 确保层与层之间的激活和梯度方差保持恒定。</p>
+</li>
+<li><p><strong>截断正态分布 (Truncated Normal)</strong>：从正态分布（如 $W_{i,j}\sim\mathcal{N}(0,0.02)$）中采样，但强制截断偏离均值太远（如 $\pm2\sigma$）的离群值。这能减少早期训练中的极端方差，至今仍被 OpenAI、Meta 和 DeepSeek 广泛使用。</p>
+</li>
+<li><p><strong>muP 初始化</strong>：一种参数化的初始化方法，使得不同深度和宽度的模型在扩展时具有等效的学习动态（向前传播时乘以 $1/\sqrt{n}$ 因子）。</p>
+</li>
+</ul>
+<h3 id="损失函数-Loss-Functions"><a href="#损失函数-Loss-Functions" class="headerlink" title="损失函数 (Loss Functions)"></a>损失函数 (Loss Functions)</h3><ul>
+<li><strong>交叉熵损失 (CE Loss)</strong>：语言模型最标准的损失函数，用于最大化预测正确下一个词的概率，公式为 $\mathcal{L}_{CE}=-\Sigma_{t=1}^{T}y~log(x)$。但它对频率极高的词很敏感，且由于评分过于刚性，容易导致模型输出“过度自信”。</li>
+<li><strong>Z-Loss</strong>：为了防止模型在计算时产生极大的 Logit（这会导致数值不稳定），引入辅助惩罚项 $\mathcal{L}_{z}=\epsilon\cdot log^{2}(\Sigma~e^{x_{i}})$ 将 Logit 压向零。这在低精度训练中极为关键。</li>
+<li><strong>随机目标损失 (Stochastic Target Loss)</strong>：通过向目标分布中加入均匀噪声（类似标签平滑），防止模型在模棱两可的选择上过度拟合或表现得绝对自信。</li>
+</ul>
+<h3 id="优化器-Optimizers"><a href="#优化器-Optimizers" class="headerlink" title="优化器 (Optimizers)"></a>优化器 (Optimizers)</h3><p>优化器决定了模型权重如何根据梯度进行更新。</p>
+<ul>
+<li><strong>AdamW</strong>：深度学习目前的绝对霸主。它是一种自适应动量估计的一阶优化器，核心贡献在于将<strong>权重衰减 (Weight Decay)</strong>与梯度更新动量解耦，使得正则化更加独立和有效。</li>
+<li><strong>Muon</strong>：一种被前沿实验室采用的<strong>二阶优化器</strong>。它将权重矩阵作为一个整体（利用 SVD 和 Newton Schulz 步骤提取特征），丢弃了单纯的幅度信息而专注于方向，这使得它对大批量 (Batch size) 训练具有更高的耐受度，弥补了其较高的计算成本。</li>
+</ul>
+<h3 id="正则化-Regularizers"><a href="#正则化-Regularizers" class="headerlink" title="正则化 (Regularizers)"></a>正则化 (Regularizers)</h3><p>用于防止过拟合并提高模型的泛化与稳定能力。</p>
+<ul>
+<li>常见的手段包括<strong>权重衰减</strong>、<strong>梯度裁剪</strong>（限制梯度的最大上限）以及<strong>单轮训练法则</strong>（由于拥有万亿级别的 Token，模型通常对每条数据只看一遍，天然防止过拟合）。</li>
+<li><strong>QK-Norm</strong>：在计算注意力得分前，对 Query 和 Key 应用 LayerNorm。这能压制过大的注意力对数，但缺点是可能会损失幅度信息，导致注意力从关键的“针”分散到了无关的上下文中，有时会损害长文本理解能力。</li>
+</ul>
+<h3 id="学习率调度器-Schedulers"><a href="#学习率调度器-Schedulers" class="headerlink" title="学习率调度器 (Schedulers)"></a>学习率调度器 (Schedulers)</h3><p>学习率在训练过程中的变化曲线极大地影响了模型的收敛效果。</p>
+<ul>
+<li><strong>余弦衰减 (Cosine Decay)</strong>：预热后呈余弦曲线平滑下降。效果好，但非常僵化——你必须在训练开始前就精准设定总步数，且很难在中间暂停或追加训练。</li>
+<li><strong>WSD (Warmup-Stable-Decay)</strong>：<strong>现代大模型最常用的策略</strong>。预热后，模型维持一个极长的高学习率“稳定期”，仅在训练的最后 10% 到 20% 的阶段才发生断崖式衰减。这使得研究人员可以随时给模型“加餐”延长训练，方便保存 Checkpoint。</li>
+<li><strong>DeepSeekV3 调度器</strong>：采用混合策略，交替使用常数平稳期和余弦衰减期，最后再进行一次急剧下降。</li>
+</ul>
+<h3 id="缩放定律-Scaling-Laws"><a href="#缩放定律-Scaling-Laws" class="headerlink" title="缩放定律 (Scaling Laws)"></a>缩放定律 (Scaling Laws)</h3><p>这是大语言模型时代的“物理学定律”，探讨算力、数据和参数规模之间的数学关系。</p>
+<ul>
+<li><strong>苦涩的教训 (The Bitter Lesson)</strong>：哲学的基石，即人类手工设计的精巧架构，最终都会在“大规模算力 + 大规模数据”的通用方法面前败下阵来。</li>
+<li><strong>早期缩放定律 (OpenAI, 2020)</strong>：发现损失函数 $L(N)\approx N^{-\alpha}$ 呈幂律下降。但这导致了一个误区：大家以为只要把模型参数做得极大就能赢，结果造出了一批“训练不足”的庞然大物。</li>
+<li><strong>计算最优缩放 (Chinchilla, DeepMind 2022)</strong>：纠正了上述误区，提出在给定算力下，<strong>参数量和数据量必须同比例增加</strong>。经验法则是：每一个模型参数，大约需要搭配 20 个 Token 的训练数据。</li>
+<li><strong>数据瓶颈</strong>：Anthropic 的研究指出，如果像以前那样让模型对同一批文本循环训练（多 Epochs），性能会迅速退化（哪怕只重复 0.1% 的数据）。因此，高质量的人类独特文本成了一种“稀缺资源”。</li>
+<li><strong>打破定律 (数据筛选)</strong>：DeepMind 后续发现，如果剔除太简单的废话和太难的噪声，仅用高质量数据训练，可以击败传统的幂律曲线，以更少的数据达到更低的 Loss。</li>
+<li><strong>推理最优 (Inference Optimality)</strong>：现在的趋势不再仅仅关注训练时的 Loss，而是关注<strong>部署成本</strong>。例如 Llama3 8B 故意“过度训练”（使用了远超 Chinchilla 比例的数据），以及采用 MoE 架构，都是为了在保持小模型低推理成本的同时榨干其能力。</li>
+</ul>
+<h2 id="后训练（Post-Training）"><a href="#后训练（Post-Training）" class="headerlink" title="后训练（Post-Training）"></a>后训练（Post-Training）</h2><h3 id="中期训练-Mid-Training"><a href="#中期训练-Mid-Training" class="headerlink" title="中期训练 (Mid-Training)"></a>中期训练 (Mid-Training)</h3><p>这是一个介于预训练和监督微调 (SFT) 之间的步骤。</p>
+<ul>
+<li><strong>核心逻辑</strong>：当你希望模型掌握某种特定核心技能（如写代码、深度推理）时，可以在预训练后，继续用海量特定领域的数据对其进行“加餐”。</li>
+<li><strong>推理模型的关键</strong>：现代顶尖推理模型经常在这一步使用由更大“教师模型”生成的“蒸馏推理 Token”来进行训练，这能在较小模型上产生惊人的效果。</li>
+</ul>
+<h3 id="监督微调-Supervised-Fine-Tuning-SFT"><a href="#监督微调-Supervised-Fine-Tuning-SFT" class="headerlink" title="监督微调 (Supervised Fine-Tuning, SFT)"></a>监督微调 (Supervised Fine-Tuning, SFT)</h3><p>无论后续的强化学习多么复杂，SFT 始终是所有后训练流程的基础起点。</p>
+<ul>
+<li><strong>高性价比</strong>：相比强化学习，SFT 算力成本低廉且训练稳定，它通过标准的交叉熵损失函数 $\mathcal{L}=-\Sigma~log~P(y_{t}|x,y_{&lt;t})$ 来学习输入与输出的映射。</li>
+<li><strong>训练优化技巧</strong>：<ul>
+<li><strong>序列打包 (Sequence Packing)</strong>：因为指令数据的长度参差不齐，为了不浪费 GPU 算力，会将多个短问答拼接到一个长序列中，并通过特定的“块对角矩阵掩码”确保不同的问题之间不会互相产生注意力。</li>
+<li><strong>系统提示词条件化 (System Prompt Conditioning)</strong>：在训练数据中加入“系统提示词”，让模型学会在同一个问题下，根据不同的人设或格式要求（如“保持简短”或“详细解释”）给出不同的回答。</li>
+</ul>
+</li>
+</ul>
+<h3 id="强化学习基础-Reinforcement-Learning-RL"><a href="#强化学习基础-Reinforcement-Learning-RL" class="headerlink" title="强化学习基础 (Reinforcement Learning, RL)"></a>强化学习基础 (Reinforcement Learning, RL)</h3><p>RL 将大语言模型视为一个“智能体 (Agent)”，它通过不断生成 Token（采取行动）来最大化最终的“奖励 (Reward)”。</p>
+<ul>
+<li><strong>同策略 (On-policy) vs. 异策略 (Off-policy)</strong>：<ul>
+<li><strong>同策略</strong>：模型自己实时生成回答，并立刻接受评分（成本高，但对症下药）。</li>
+<li><strong>异策略</strong>：模型利用静态的、别人整理好的数据集进行学习（成本低，但可能学不到点子上）。</li>
+</ul>
+</li>
+<li><strong>策略型 vs. 价值型</strong>：<ul>
+<li><strong>基于策略 (Policy-Based)</strong>：直接优化模型参数，如果一个回答得了高分，就强化产生这个回答的神经通路。</li>
+<li><strong>基于价值 (Value-Based)</strong>：训练一个独立的模型（如 Critic）来评估当前状态有多好，以此来辅助主模型。</li>
+</ul>
+</li>
+</ul>
+<h3 id="偏好优化-Preference-Optimization"><a href="#偏好优化-Preference-Optimization" class="headerlink" title="偏好优化 (Preference Optimization)"></a>偏好优化 (Preference Optimization)</h3><p>这是为了让模型“比数据的平均水平更好”，教它分辨什么是“好答案”，什么是“坏答案”。</p>
+<ul>
+<li><strong>DPO (直接偏好优化)</strong>：这是一个重大突破。它不需要额外训练一个奖励模型，而是将 LLM 本身视为隐式的奖励模型，直接最大化“好答案”和“坏答案”之间的对数几率差。核心公式为：$\mathcal{L}_{DPO}=-log~\sigma(\beta~log\frac{\pi_{\theta}(y_{w}|x)}{\pi_{ref}(y_{w}|x)}-\beta~log\frac{\pi_{\theta}(y_{1}|x)}{\pi_{ref}(y_{1}|x)})$。</li>
+<li><strong>KTO (卡尼曼-特沃斯基优化)</strong>：借鉴了行为经济学中的“损失厌恶”理论。DPO 必须要有成对的“好 vs 坏”数据，而 KTO 允许模型从单条（不成对的）点赞或踩的数据中学习。</li>
+<li><strong>ORPO &amp; APO</strong>：为了防止模型在追求偏好时“用力过猛”而遗忘了 SFT 阶段学到的基础知识，这些算法在损失函数中引入了“锚点”或“几率比惩罚”来进行制衡。</li>
+</ul>
+<h3 id="强化微调-Reinforcement-Fine-Tuning-RFT"><a href="#强化微调-Reinforcement-Fine-Tuning-RFT" class="headerlink" title="强化微调 (Reinforcement Fine-Tuning, RFT)"></a>强化微调 (Reinforcement Fine-Tuning, RFT)</h3><p>这是目前“推理大模型”（如解决数学、代码问题）最火热的训练方式，因为这些领域有着极其明确的“客观对错”（可验证的奖励）。</p>
+<ul>
+<li><strong>PPO (近端策略优化)</strong>：GPT-4 和 Llama 2 的黄金标准。它在显存中同时挂载 4 个模型（当前策略、旧策略、价值模型、参考模型），并通过“裁剪 (Clipping)”机制限制模型单次更新的幅度，防止模型“学崩”。</li>
+<li><strong>GRPO (群组相对策略优化)</strong>：DeepSeek-R1 的核心技术。由于 PPO 太占显存，GRPO 彻底抛弃了“价值模型 (Critic)”。它针对同一个问题生成一组（比如 64 个）答案，计算平均分，然后看每个答案相对平均分是更好还是更差：$A_{i}=\frac{R_{i}-Mean(R_{group})}{StdDev(R_{group})}$。这极大节省了内存，同时保证了训练效果。</li>
+<li><strong>GDPO (群组奖励解耦归一化策略优化)</strong>：GRPO 的进阶版。当任务同时要求“逻辑正确”、“格式遵守”和“语气安全”时，直接把奖励相加会导致模型“挑软柿子捏”（只做好容易的指标）。GDPO 将不同类型的奖励独立进行归一化处理，确保模型在所有维度上都能均衡进化。</li>
+</ul>
+<h2 id="硬件基础-Hardware-Fundamentals"><a href="#硬件基础-Hardware-Fundamentals" class="headerlink" title="硬件基础 (Hardware Fundamentals)"></a>硬件基础 (Hardware Fundamentals)</h2><h3 id="计算生态：为什么是-GPU？-The-Compute-Landscape"><a href="#计算生态：为什么是-GPU？-The-Compute-Landscape" class="headerlink" title="计算生态：为什么是 GPU？ (The Compute Landscape)"></a>计算生态：为什么是 GPU？ (The Compute Landscape)</h3><ul>
+<li><strong>CPU vs. GPU 的核心差异</strong>：<ul>
+<li><strong>CPU</strong> 拥有少量极其强大的核心和复杂的控制单元（如分支预测），专为处理串行任务和复杂逻辑（If/Else）设计，追求<strong>极低延迟</strong>。</li>
+<li><strong>GPU</strong> 则拥有成千上万个简单的小核心，专为高并发的吞吐量设计。因为深度学习本质上就是海量的矩阵乘法（线性代数），可以被拆分成无数独立的小任务并行处理，所以 GPU 这种“人多力量大”的宽架构比 CPU 快几个数量级。</li>
+</ul>
+</li>
+<li><strong>SIMD 架构</strong>：即“单指令多数据流”。GPU 可以在一个时钟周期内，用同一条指令同时处理多个数据点（省去了传统的 for 循环）。但它很脆弱，一旦遇到复杂的 if 分支导致不同的线程走向不同的路径（Warp Divergence），并行效率就会断崖式下跌。</li>
+<li><strong>异构芯片</strong>：除了通用的 NVIDIA GPU（靠 CUDA 软件生态统治市场），还有专为张量运算设计的 ASIC（如 Google 的 <strong>TPU</strong>，让数据像心跳一样在芯片内流动的脉动阵列），以及彻底抛弃 HBM、把所有内存都做到极其昂贵的片上 SRAM 里的 <strong>Groq/Cerebras LPU</strong>（追求极致的推理延迟）。</li>
+</ul>
+<h3 id="解剖-GPU-内部-Inside-a-GPU"><a href="#解剖-GPU-内部-Inside-a-GPU" class="headerlink" title="解剖 GPU 内部 (Inside a GPU)"></a>解剖 GPU 内部 (Inside a GPU)</h3><ul>
+<li><strong>层级结构</strong>：GPU &gt; 流式多处理器 (SM) &gt; 核心 (Cores)。为了让 GPU 满载，我们必须分配足够多的任务让所有 SM 保持活跃。</li>
+<li><strong>CUDA Core vs. Tensor Core</strong>：<ul>
+<li><strong>CUDA Core</strong> 是通用工人，每次只能做一个乘加运算 $(A+B)$，精确但步骤多。</li>
+<li><strong>Tensor Core</strong> 是专业技工，硬件层面直接连线，能在一个时钟周期内完成整个小矩阵的乘加运算 ($D=A\times B+C$)。注意，如果你用 FP32 精度训练，往往就无法调用 Tensor Core，必须降级到 FP16/BF16 才能起飞。</li>
+</ul>
+</li>
+<li><strong>算子融合 (Kernel Fusion)</strong>：向全局显存 (HBM) 读写数据是最耗时的操作。算子融合（比如著名的 FlashAttention）就是让数据留在速度极快的 SRAM 缓存中，一次性把好几个数学步骤算完再写回 HBM，从而成倍减少内存 IO。</li>
+</ul>
+<h3 id="内存与数据搬运-Memory-amp-Data-Movement"><a href="#内存与数据搬运-Memory-amp-Data-Movement" class="headerlink" title="内存与数据搬运 (Memory &amp; Data Movement)"></a>内存与数据搬运 (Memory &amp; Data Movement)</h3><p>在大模型中，真正的瓶颈往往<strong>不是算数慢，而是搬数据慢</strong>。</p>
+<ul>
+<li><strong>内存金字塔</strong>：<ul>
+<li><strong>SRAM (L1 Cache)</strong>：几纳秒级延迟，极快但极小 (KB/MB 级)。</li>
+<li><strong>HBM (VRAM 显存)</strong>：百纳秒级延迟，存放模型权重的主阵地 (GB 级)。</li>
+<li><strong>DRAM (CPU 内存)</strong>：上万纳秒延迟，极慢但容量巨大。</li>
+</ul>
+</li>
+<li><strong>算术强度 (Arithmetic Intensity)</strong>：指每搬运一字节数据，能执行多少次数学运算。<ul>
+<li><strong>Prefill 阶段 (处理用户 Prompt)</strong>：矩阵对矩阵乘法，算术强度高，属于<strong>算力瓶颈 (Compute-bound)</strong>。</li>
+<li><strong>Decoding 阶段 (逐字生成回答)</strong>：矩阵对向量乘法，为了算一个词要把整个模型的权重搬一遍，算术强度极低，属于<strong>内存带宽瓶颈 (Memory-bound)</strong>。这也是为什么大模型“出第一个字很快，但后续蹦字很慢”的物理原因。</li>
+</ul>
+</li>
+</ul>
+<h3 id="并行、优化与指标-Performance-amp-Optimization"><a href="#并行、优化与指标-Performance-amp-Optimization" class="headerlink" title="并行、优化与指标 (Performance &amp; Optimization)"></a>并行、优化与指标 (Performance &amp; Optimization)</h3><p>当你无法把一个千亿参数模型塞进单张显卡时，就需要分布式策略：</p>
+<ul>
+<li><strong>张量并行 (Tensor Parallelism)</strong>：把一个大矩阵“横切”，分给多张显卡同时算，最后再汇总。这需要极高的卡间通信速度，所以非常依赖 <strong>NVLink</strong>（比 PCIe 快十倍以上的专用通道）。</li>
+<li><strong>流水线并行 (Pipeline Parallelism)</strong>：把模型“竖切”，GPU 1 算前 10 层，算完把结果传给 GPU 2 算中间 10 层。</li>
+<li><strong>核心评估指标</strong>：<ul>
+<li><strong>TTFT (首 Token 延迟)</strong>：由算力决定。</li>
+<li><strong>TPOT (每输出 Token 延迟)</strong>：由显存带宽决定。</li>
+<li><strong>MFU (模型 FLOPs 利用率)</strong>：衡量你榨干了 GPU 多少理论算力（通常推理时 MFU 不到 50%，因为都在等内存加载）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="计算玄学-Computational-Quirks"><a href="#计算玄学-Computational-Quirks" class="headerlink" title="计算玄学 (Computational Quirks)"></a>计算玄学 (Computational Quirks)</h3><p>PPT 的最后揭示了大模型底层计算的一些反直觉“玄学”现象：</p>
+<ul>
+<li><strong>非确定性 (Non-Determinism)</strong>：在传统软件中，同样的输入必然有同样的输出。但在大模型推理中，即使把温度设为 0 (Temperature=0)，多次运行也可能得到不同的回答。原因是<strong>浮点数加法不满足结合律</strong>：$(0.0001+1000.0)+0.0002$ 和 $(0.0001+0.0002)+1000.0$ 的结果在极低精度下是不同的。GPU 内部线程完成的先后顺序受微观温度、时钟波动影响，导致累加顺序随机，进而引起细微的误差累积，最终在最后一层“翻转”了预测的 Token。</li>
+<li><strong>波级量化 (Wave Quantization) &amp; 矩阵平铺 (Tiling)</strong>：矩阵运算的效率并不是线性增长的。如果矩阵的维度是 2 的幂（如 128, 256），它能完美填满 SM 核心；但如果维度哪怕多出 1（比如 257），GPU 就不得不为这溢出的一点点数据额外启动一整波 (Wave) 全新的计算指令，导致效率骤降。</li>
+</ul>
+<h2 id="效率与优化-Efficiency-amp-Optimization"><a href="#效率与优化-Efficiency-amp-Optimization" class="headerlink" title="效率与优化 (Efficiency &amp; Optimization)"></a>效率与优化 (Efficiency &amp; Optimization)</h2><h3 id="量化-Quantization"><a href="#量化-Quantization" class="headerlink" title="量化 (Quantization)"></a>量化 (Quantization)</h3><p>量化是指将模型中高精度的浮点数（如 FP32 或 FP16）强制压缩成低精度的离散值（如 INT8 甚至更低）。这不仅能缩小模型体积，更能极大加快从 VRAM 搬运数据到计算单元的速度（缓解带宽瓶颈）。</p>
+<ul>
+<li><p><strong>仿射量化 (Affine Quantization)</strong>：通过一个“缩放因子 (Scale, S)”和一个“零点 (Zero point, Z)”来进行映射。公式为 </p>
+<script type="math/tex; mode=display">
+Q=round(X/S+Z)</script><ul>
+<li><strong>对称 vs. 非对称</strong>：对称量化强制把 Z 设为 0，这让计算更快，通常用于分布均匀的<strong>权重</strong>；非对称量化则保留 Z，精度更高，通常用于分布倾斜的<strong>激活值</strong>。</li>
+</ul>
+</li>
+<li><p><strong>离群值难题 (The Outlier Problem)</strong>：在超过 6B 参数的大模型中，往往会出现极大的离群值。如果全局使用同一个缩放因子 S，这些离群值会导致正常的细微数值在量化后全变成 0。因此，现代方法（如 QLoRA 用的块级量化）会把张量切成小块，给每个小块单独算一个 S。</p>
+</li>
+<li><p><strong>校准 (Calibration)</strong>：分为动态（运行时临时算 min/max，开销大）和静态（提前用一批数据跑一遍，把 S 和 Z 固化下来，即 PTQ 训练后量化）。</p>
+</li>
+<li><p><strong>前沿技术</strong>：</p>
+<ul>
+<li><strong>GPTQ</strong>：不只是简单四舍五入，而是根据海森矩阵（Hessian）计算出的权重敏感度，逐列量化并动态调整剩余权重来补偿误差。</li>
+<li><strong>AWQ</strong>：发现那些与大激活值相乘的权重最重要。量化前先成倍放大这些“关键权重”，并在计算时缩小激活值，从而在 INT8 空间内保留更高的分辨率。</li>
+<li><strong>QAT (量化感知训练)</strong>：如果模型卡在一个极其狭窄的局部最优解，微小的量化误差就会让 Loss 爆炸。QAT 在训练时就故意加入“量化-反量化”的噪声，逼迫模型寻找更平缓、更抗干扰的极小值点。</li>
+<li><strong>BitNet (1-bit LLM)</strong>：极限压缩，权重只取 -1, 0, 1（约 1.58 bits）。0 允许模型过滤特征。这种模型甚至不需要乘法器，全是加减法，在规模足够大时能追平 16 位模型的表现。</li>
+</ul>
+</li>
+</ul>
+<h3 id="参数高效微调-Parameter-Efficient-Fine-Tuning-PEFT"><a href="#参数高效微调-Parameter-Efficient-Fine-Tuning-PEFT" class="headerlink" title="参数高效微调 (Parameter-Efficient Fine-Tuning, PEFT)"></a>参数高效微调 (Parameter-Efficient Fine-Tuning, PEFT)</h3><p>为了让一个通用大模型适应新任务，我们不需要重新训练它的几百亿个参数。</p>
+<ul>
+<li><strong>Adapter</strong>：在 Transformer 的层与层之间插入小型的“降维-&gt;非线性-&gt;升维”瓶颈网络。缺点是增加了模型的物理深度，拖慢了推理速度。</li>
+<li><strong>LoRA (Low-Rank Adaptation)</strong>：假设微调时权重的变化矩阵 $\Delta W$ 是低秩的。它冻结原模型，只训练两个小矩阵 $A$ 和 $B$（例如 $W_{new}=W+B\times A$）。<ul>
+<li>在推理时，由于线性代数的特性，我们可以直接把 $B\times A$ 的结果加到原权重里（即合并 Merge），实现<strong>零延迟惩罚</strong>。</li>
+</ul>
+</li>
+<li><strong>QLoRA</strong>：把原本巨大的 Base 模型压成 4-bit (NF4 格式) 塞进显存，然后用高精度的 LoRA 层进行微调，甚至把优化器状态卸载到 CPU 内存里，使得在消费级显卡上微调大模型成为可能。</li>
+</ul>
+<h3 id="模型压缩与蒸馏-Model-Compression-amp-Distillation"><a href="#模型压缩与蒸馏-Model-Compression-amp-Distillation" class="headerlink" title="模型压缩与蒸馏 (Model Compression &amp; Distillation)"></a>模型压缩与蒸馏 (Model Compression &amp; Distillation)</h3><ul>
+<li><strong>模型剪枝 (Model Pruning)</strong>：把接近 0 的权重直接删掉。但 GPU 很讨厌不规则的稀疏矩阵（会导致内存寻址变慢），因此目前只有结构化剪枝（如 N:M，每 4 个数里必须有 2 个是 0）能在 Tensor Core 上真正加速。</li>
+<li><strong>知识蒸馏 (Knowledge Distillation)</strong>：让一个小模型 (Student) 去模仿一个大模型 (Teacher)。<ul>
+<li><strong>白盒蒸馏 (Dark Knowledge)</strong>：教师模型输出的不仅仅是正确答案（1.0），还有对其他错误答案的概率评估（比如 0.09, 0.01）。这些分布细节包含了概念间的关系（暗知识），学生模型通过最小化 KL 散度来学习这种分布（通常还会用温度系数 T 展平概率分布）。</li>
+<li><strong>黑盒蒸馏</strong>：如果拿不到教师模型的底层概率，就让教师生成大量带有推理过程（Chain-of-thought）的合成数据，用这些数据对学生模型做 SFT。</li>
+</ul>
+</li>
+</ul>
+<h3 id="算法级加速-Algorithmic-Speedups"><a href="#算法级加速-Algorithmic-Speedups" class="headerlink" title="算法级加速 (Algorithmic Speedups)"></a>算法级加速 (Algorithmic Speedups)</h3><ul>
+<li><strong>连续批处理 (Continuous Batching)</strong>：传统的批处理中，短请求必须等长请求生成完才能一起出图。连续批处理在“Token 级别”进行调度，只要有请求输出了 <code>[EOS]</code>，立刻把它踢掉并塞入新请求，极大提升了服务器吞吐量。</li>
+<li><strong>投机解码 (Speculative Decoding)</strong>：针对“逐字生成”时的显存带宽瓶颈。用一个小模型快速“瞎猜” N 个词，然后让大模型一次性并行验证这 N 个词。由于并行验证在显存利用率上非常划算，只要小模型猜得准，就能在不损失精度的情况下实现 2-3 倍加速。</li>
+<li><strong>梯度检查点 (Gradient Checkpointing)</strong>：为了省下训练时存放激活值的巨大内存，前向传播时只保存部分层的数据。反向传播到了缺失的地方，再重新跑一遍前向计算补回来。用时间（慢 20-30%）换空间，从而能跑更大的 Batch Size 或更长的上下文。</li>
+<li><strong>DualPath</strong>：针对当下 Agent 多轮对话导致 KV-Cache 暴增的存储读取瓶颈。传统架构中，读取硬盘里 KV-Cache 的重担全压在 Prefill（预填充）节点的网卡上，导致严重拥堵。DualPath 让空闲的 Decode（解码）节点也帮忙从硬盘读数据，再通过高速内部网络传给 Prefill 节点，实现了网络带宽的全局负载均衡。</li>
+</ul>
+
+  </div>
+  
+  
+    
+    <div class='footer'>
+       <!-- 参考资料、相关资料等 -->
+      
+       <!-- 相关文章 -->
+      
+      <!-- 版权声明组件 -->
+      
+      <!-- 打赏组件 -->
+      
+    </div>
+  
+  
+    
+
+
+  <div class='article-meta' id="bottom">
+    <div class='new-meta-box'>
+      
+        
+          <div class="new-meta-item date" itemprop="dateCreated datePublished" datetime="2026-03-31T00:45:46+02:00">
+  <a class='notlink'>
+    <i class="fa-solid fa-calendar-alt fa-fw" aria-hidden="true"></i>
+    <p>发布于：Mar 31, 2026</p>
+  </a>
+</div>
+
+        
+      
+        
+          
+  <div class="new-meta-item share -mob-share-list">
+  <div class="-mob-share-list share-body">
+    
+      
+        <a class="-mob-share-qq" title="" rel="external nofollow noopener noreferrer noopener"
+          
+          target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https://archerui.github.io/2026/03/31/AI/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B-Large-Language-Model/&title=大语言模型 Large Language Model - Hexo&summary=大语言模型相关笔记"
+          
+          >
+          
+            <img src="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/logo/128/qq.png" class="lazyload" data-srcset="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/logo/128/qq.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+          
+        </a>
+      
+    
+      
+        <a class="-mob-share-qzone" title="" rel="external nofollow noopener noreferrer noopener"
+          
+          target="_blank" href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https://archerui.github.io/2026/03/31/AI/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B-Large-Language-Model/&title=大语言模型 Large Language Model - Hexo&summary=大语言模型相关笔记"
+          
+          >
+          
+            <img src="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/logo/128/qzone.png" class="lazyload" data-srcset="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/logo/128/qzone.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+          
+        </a>
+      
+    
+      
+        <a class="-mob-share-weibo" title="" rel="external nofollow noopener noreferrer noopener"
+          
+          target="_blank" href="http://service.weibo.com/share/share.php?url=https://archerui.github.io/2026/03/31/AI/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B-Large-Language-Model/&title=大语言模型 Large Language Model - Hexo&summary=大语言模型相关笔记"
+          
+          >
+          
+            <img src="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/logo/128/weibo.png" class="lazyload" data-srcset="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/logo/128/weibo.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+          
+        </a>
+      
+    
+      
+    
+      
+    
+  </div>
+</div>
+
+
+
+        
+      
+    </div>
+    <!-- Custom Files bottomMeta begin -->
+    
+    <!-- Custom Files bottomMeta end -->
+  </div>
+
+
+  
+  
+
+  
+    <div class="prev-next">
+      
+        <a class='prev' href='/2026/04/10/TUM%20info%20%E7%AC%94%E8%AE%B0/Prompt%20Engineering/LLM-Project-%E8%BF%9B%E5%B1%95/'>
+          <p class='title'><i class="fa-solid fa-chevron-left" aria-hidden="true"></i>LLM Project 进展</p>
+          <p class='content'>
+  f6786517b24b6a5f51ecb54dcad1138d9f146795495e781e6f8456e51638b011c06a1590fe59fb9f3c9e198249f904...</p>
+        </a>
+      
+      
+        <a class='next' href='/2026/03/21/TUM%20%20%E6%95%B0%E5%AD%A6%20%E7%AC%94%E8%AE%B0/%E7%BB%84%E5%90%88%E5%AD%A6/%E7%BB%84%E5%90%88%E5%AD%A6-Combinatorics/'>
+          <p class='title'>组合学 Combinatorics<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></p>
+          <p class='content'>取球问题（Urn Model）现在有一个盒子，里面有$n$个球（球可分）。我们现在会从里面取$k$次球出来。
+我们分4种情况讨论：
+1. 球取出来之后不放回去，关注顺序。
+那么一共有
+
+n(n-...</p>
+        </a>
+      
+    </div>
+  
+  <!-- 文章推荐 -->
+  
+  
+  <!-- Custom Files postEnd begin-->
+  
+  <!-- Custom Files postEnd end-->
+</article>
+
+
+  
+
+  
+
+
+
+
+
+</div>
+<aside id='l_side' itemscope itemtype="https://schema.org.cn/WPSideBar">
+  
+
+  
+    
+    
+      
+    
+  
+
+
+<div class="widget-sticky">
+
+  
+  
+
+
+<section class="widget toc-wrapper desktop mobile" id="toc-div" >
+  
+  <header>
+    
+      <i class="fa-solid fa-list fa-fw" aria-hidden="true"></i><span class='name'>本文目录</span>
+    
+  </header>
+
+
+  <div class='content'>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Basics"><span class="toc-number">1.</span> <span class="toc-text">Basics</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%A4%E5%88%AB%E5%BC%8F-vs-%E7%94%9F%E6%88%90%E5%BC%8F%E6%A8%A1%E5%9E%8B"><span class="toc-number">1.1.</span> <span class="toc-text">判别式 vs. 生成式模型</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AE%9A%E4%B9%89%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B"><span class="toc-number">1.1.1.</span> <span class="toc-text">定义语言模型</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#LLM%E5%8F%91%E5%B1%95%E7%9A%84%E5%85%B3%E9%94%AE%E9%87%8C%E7%A8%8B%E7%A2%91"><span class="toc-number">1.2.</span> <span class="toc-text">LLM发展的关键里程碑</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#The-Standard-Transformer"><span class="toc-number">2.</span> <span class="toc-text">The Standard Transformer</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Tokenization-amp-Embeddings%EF%BC%88%E5%88%86%E8%AF%8D%E4%B8%8E%E5%B5%8C%E5%85%A5%EF%BC%89"><span class="toc-number">2.1.</span> <span class="toc-text">Tokenization &amp; Embeddings（分词与嵌入）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Positional-Encodings%EF%BC%88%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81%EF%BC%89"><span class="toc-number">2.2.</span> <span class="toc-text">Positional Encodings（位置编码）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Layer-Normalization%EF%BC%88%E5%B1%82%E5%BD%92%E4%B8%80%E5%8C%96%EF%BC%89"><span class="toc-number">2.3.</span> <span class="toc-text">Layer Normalization（层归一化）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Self-Attention-amp-Masking%EF%BC%88%E8%87%AA%E6%B3%A8%E6%84%8F%E5%8A%9B%E4%B8%8E%E6%8E%A9%E7%A0%81%EF%BC%89"><span class="toc-number">2.4.</span> <span class="toc-text">Self-Attention &amp; Masking（自注意力与掩码）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Feed-Forward-Layers%EF%BC%88%E5%89%8D%E9%A6%88%E5%B1%82%EF%BC%89"><span class="toc-number">2.5.</span> <span class="toc-text">Feed-Forward Layers（前馈层）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%87%E5%87%86Transformer%E6%9E%B6%E6%9E%84%E6%80%BB%E7%BB%93"><span class="toc-number">2.6.</span> <span class="toc-text">标准Transformer架构总结</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Encoder-Decoder-%E6%9E%B6%E6%9E%84"><span class="toc-number">2.7.</span> <span class="toc-text">Encoder-Decoder 架构</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Decoder-Only-%E6%9E%B6%E6%9E%84"><span class="toc-number">3.</span> <span class="toc-text">Decoder-Only 架构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%AB%98%E7%BA%A7%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%EF%BC%88Advanced-Attention-Mechanisms%EF%BC%89"><span class="toc-number">4.</span> <span class="toc-text">高级注意力机制（Advanced Attention Mechanisms）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%E7%9A%84%E7%93%B6%E9%A2%88-The-Attention-Bottleneck"><span class="toc-number">4.1.</span> <span class="toc-text">注意力机制的瓶颈 (The Attention Bottleneck)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#KV-%E5%85%B1%E4%BA%AB%E4%B8%8E%E5%8E%8B%E7%BC%A9-KV-Sharing-amp-Compression"><span class="toc-number">4.2.</span> <span class="toc-text">KV 共享与压缩 (KV-Sharing &amp; Compression)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A1%AC%E4%BB%B6%E9%AB%98%E6%95%88%E4%B8%8E%E7%BB%93%E6%9E%84%E5%8C%96%E6%B3%A8%E6%84%8F%E5%8A%9B-Hardware-Efficient-amp-Structured-Attention"><span class="toc-number">4.3.</span> <span class="toc-text">硬件高效与结构化注意力 (Hardware-Efficient &amp; Structured Attention)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A8%80%E7%96%8F%E6%B3%A8%E6%84%8F%E5%8A%9B-Sparse-Attention"><span class="toc-number">4.4.</span> <span class="toc-text">稀疏注意力 (Sparse Attention)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E4%B8%8E%E8%AF%84%E4%BC%B0%EF%BC%88Data-amp-Evaluation%EF%BC%89"><span class="toc-number">5.</span> <span class="toc-text">数据与评估（Data &amp; Evaluation）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AE%AD%E7%BB%83%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1-Training-Curricula"><span class="toc-number">5.1.</span> <span class="toc-text">训练课程设计 (Training Curricula)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6-Training-Frameworks"><span class="toc-number">5.2.</span> <span class="toc-text">训练框架 (Training Frameworks)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E7%AD%96%E5%B1%95%E4%B8%8E%E9%85%8D%E6%AF%94-Data-Curation"><span class="toc-number">5.3.</span> <span class="toc-text">数据策展与配比 (Data Curation)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95%E4%B8%8E%E8%AF%84%E4%BC%B0-Benchmarks-amp-Evaluation"><span class="toc-number">5.4.</span> <span class="toc-text">基准测试与评估 (Benchmarks &amp; Evaluation)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A2%84%E8%AE%AD%E7%BB%83%EF%BC%88Pre-Training%EF%BC%89"><span class="toc-number">6.</span> <span class="toc-text">预训练（Pre-Training）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9D%83%E9%87%8D%E5%88%9D%E5%A7%8B%E5%8C%96-Weight-Initialization"><span class="toc-number">6.1.</span> <span class="toc-text">权重初始化 (Weight Initialization)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0-Loss-Functions"><span class="toc-number">6.2.</span> <span class="toc-text">损失函数 (Loss Functions)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BC%98%E5%8C%96%E5%99%A8-Optimizers"><span class="toc-number">6.3.</span> <span class="toc-text">优化器 (Optimizers)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A3%E5%88%99%E5%8C%96-Regularizers"><span class="toc-number">6.4.</span> <span class="toc-text">正则化 (Regularizers)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AD%A6%E4%B9%A0%E7%8E%87%E8%B0%83%E5%BA%A6%E5%99%A8-Schedulers"><span class="toc-number">6.5.</span> <span class="toc-text">学习率调度器 (Schedulers)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BC%A9%E6%94%BE%E5%AE%9A%E5%BE%8B-Scaling-Laws"><span class="toc-number">6.6.</span> <span class="toc-text">缩放定律 (Scaling Laws)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8E%E8%AE%AD%E7%BB%83%EF%BC%88Post-Training%EF%BC%89"><span class="toc-number">7.</span> <span class="toc-text">后训练（Post-Training）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%AD%E6%9C%9F%E8%AE%AD%E7%BB%83-Mid-Training"><span class="toc-number">7.1.</span> <span class="toc-text">中期训练 (Mid-Training)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83-Supervised-Fine-Tuning-SFT"><span class="toc-number">7.2.</span> <span class="toc-text">监督微调 (Supervised Fine-Tuning, SFT)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80-Reinforcement-Learning-RL"><span class="toc-number">7.3.</span> <span class="toc-text">强化学习基础 (Reinforcement Learning, RL)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%81%8F%E5%A5%BD%E4%BC%98%E5%8C%96-Preference-Optimization"><span class="toc-number">7.4.</span> <span class="toc-text">偏好优化 (Preference Optimization)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BC%BA%E5%8C%96%E5%BE%AE%E8%B0%83-Reinforcement-Fine-Tuning-RFT"><span class="toc-number">7.5.</span> <span class="toc-text">强化微调 (Reinforcement Fine-Tuning, RFT)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80-Hardware-Fundamentals"><span class="toc-number">8.</span> <span class="toc-text">硬件基础 (Hardware Fundamentals)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AE%A1%E7%AE%97%E7%94%9F%E6%80%81%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF-GPU%EF%BC%9F-The-Compute-Landscape"><span class="toc-number">8.1.</span> <span class="toc-text">计算生态：为什么是 GPU？ (The Compute Landscape)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A7%A3%E5%89%96-GPU-%E5%86%85%E9%83%A8-Inside-a-GPU"><span class="toc-number">8.2.</span> <span class="toc-text">解剖 GPU 内部 (Inside a GPU)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%86%85%E5%AD%98%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%90%AC%E8%BF%90-Memory-amp-Data-Movement"><span class="toc-number">8.3.</span> <span class="toc-text">内存与数据搬运 (Memory &amp; Data Movement)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B9%B6%E8%A1%8C%E3%80%81%E4%BC%98%E5%8C%96%E4%B8%8E%E6%8C%87%E6%A0%87-Performance-amp-Optimization"><span class="toc-number">8.4.</span> <span class="toc-text">并行、优化与指标 (Performance &amp; Optimization)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AE%A1%E7%AE%97%E7%8E%84%E5%AD%A6-Computational-Quirks"><span class="toc-number">8.5.</span> <span class="toc-text">计算玄学 (Computational Quirks)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%88%E7%8E%87%E4%B8%8E%E4%BC%98%E5%8C%96-Efficiency-amp-Optimization"><span class="toc-number">9.</span> <span class="toc-text">效率与优化 (Efficiency &amp; Optimization)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%87%8F%E5%8C%96-Quantization"><span class="toc-number">9.1.</span> <span class="toc-text">量化 (Quantization)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%82%E6%95%B0%E9%AB%98%E6%95%88%E5%BE%AE%E8%B0%83-Parameter-Efficient-Fine-Tuning-PEFT"><span class="toc-number">9.2.</span> <span class="toc-text">参数高效微调 (Parameter-Efficient Fine-Tuning, PEFT)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A8%A1%E5%9E%8B%E5%8E%8B%E7%BC%A9%E4%B8%8E%E8%92%B8%E9%A6%8F-Model-Compression-amp-Distillation"><span class="toc-number">9.3.</span> <span class="toc-text">模型压缩与蒸馏 (Model Compression &amp; Distillation)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AE%97%E6%B3%95%E7%BA%A7%E5%8A%A0%E9%80%9F-Algorithmic-Speedups"><span class="toc-number">9.4.</span> <span class="toc-text">算法级加速 (Algorithmic Speedups)</span></a></li></ol></li></ol>
+  </div>
+</section>
+
+  
+
+</div>
+
+  <!-- Custom Files side begin -->
+  
+  <!-- Custom Files side end -->
+</aside>
+
+
+
+        </div>
+        
+  
+  <footer class="footer clearfix"  itemscope itemtype="https://schema.org.cn/WPFooter">
+    <br><br>
+    
+      
+        <div class="aplayer-container">
+          
+
+
+        </div>
+      
+    
+      
+        <br>
+        <div class="social-wrapper" itemprop="about" itemscope itemtype="https://schema.org.cn/Thing">
+          
+            
+          
+            
+          
+            
+          
+        </div>
+      
+    
+      
+        <div><p>Blog content follows the <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) License</a></p>
+</div>
+      
+    
+      
+        Use
+        <a href="https://github.com/volantis-x/hexo-theme-volantis/#6.0.0-alpha.1" target="_blank" class="codename">Volantis</a>
+        as theme, total visits
+          <span id="busuanzi_site_pv"><i class="fa-solid fa-loader fa-spin fa-fw" aria-hidden="true"></i></span>
+          times
+        
+      
+    
+      
+        
+          <div><p>Icons by <a target="_blank" rel="noopener" href="https://www.streamlinehq.com/">Streamline</a>, <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</div>
+        
+      
+    
+      
+        <div class='copyright'>
+        <p><a href="/">Copyright © since 2017 XXX</a></p>
+
+        </div>
+      
+    
+    <!-- Custom Files footer begin-->
+    
+    <!-- Custom Files footer end-->
+  </footer>
+
+
+        <a id="s-top" class="fa-solid fa-arrow-up fa-fw" title="top"></a>
+      </div>
+    </div>
+    <div>
+      <script>
+  /******************** volantis.dom ********************************/
+  // 页面选择器 将dom对象缓存起来 see: /source/js/app.js etc.
+  volantis.dom.bodyAnchor = volantis.dom.$(document.getElementById("safearea")); // 页面主体
+  volantis.dom.topBtn = volantis.dom.$(document.getElementById('s-top')); // 向上
+  volantis.dom.wrapper = volantis.dom.$(document.getElementById('wrapper')); // 整个导航栏
+  volantis.dom.coverAnchor = volantis.dom.$(document.querySelector('#l_cover .cover-wrapper')); // 1个
+  volantis.dom.switcher = volantis.dom.$(document.querySelector('#l_header .switcher .s-search')); // 搜索按钮   移动端 1个
+  volantis.dom.header = volantis.dom.$(document.getElementById('l_header')); // 移动端导航栏
+  volantis.dom.search = volantis.dom.$(document.querySelector('#l_header .m_search')); // 搜索框 桌面端 移动端 1个
+  volantis.dom.mPhoneList = volantis.dom.$(document.querySelectorAll('#l_header .m-phone .list-v')); //  手机端 子菜单 多个
+</script>
+
+<script>
+  
+  volantis.css("https://unpkg.com/@fortawesome/fontawesome-free@6.6.0/css/all.min.css");
+  
+  
+  
+</script>
+
+<!-- required -->
+
+
+<!-- internal -->
+
+<script src="/js/app.js"></script>
+
+
+
+
+<!-- rightmenu要在darkmode之前（ToggleButton） darkmode要在comments之前（volantis.dark.push）-->
+
+  <script>
+const rootElement = document.documentElement;
+const darkModeStorageKey = "color-scheme";
+const rootElementDarkModeAttributeName = "color-scheme";
+const setLS = (k, v) => {
+    localStorage.setItem(k, v);
+};
+const removeLS = (k) => {
+    localStorage.removeItem(k);
+};
+const getLS = (k) => {
+    return localStorage.getItem(k);
+};
+const getModeFromCSSMediaQuery = () => {
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+};
+const resetRootDarkModeAttributeAndLS = () => {
+  rootElement.removeAttribute(rootElementDarkModeAttributeName);
+  removeLS(darkModeStorageKey);
+};
+const validColorModeKeys = {
+  dark: true,
+  light: true,
+};
+const applyCustomDarkModeSettings = (mode) => {
+  const currentSetting = mode || getLS(darkModeStorageKey);
+  getCustomDarkMode();
+  if (currentSetting === getModeFromCSSMediaQuery()) {
+    resetRootDarkModeAttributeAndLS();
+  } else if (validColorModeKeys[currentSetting]) {
+    rootElement.setAttribute(rootElementDarkModeAttributeName, currentSetting);
+  } else {
+    resetRootDarkModeAttributeAndLS();
+  }
+};
+const invertDarkModeObj = {
+  dark: "light",
+  light: "dark",
+};
+/**
+ * get target mode
+ */
+ const getCustomDarkMode = () => {
+  let currentSetting = getLS(darkModeStorageKey);
+  if (validColorModeKeys[currentSetting]) {
+    currentSetting = invertDarkModeObj[currentSetting];
+  } else if (currentSetting === null) {
+    currentSetting = invertDarkModeObj[getModeFromCSSMediaQuery()];
+  } else {
+    return;
+  }
+  if(currentSetting=="dark"){
+    volantis.dark.mode="light";
+  }else{
+    volantis.dark.mode="dark";
+  }
+  // console.log(volantis.dark.mode)
+};
+const toggleCustomDarkMode = () => {
+  let currentSetting = getLS(darkModeStorageKey);
+  if (validColorModeKeys[currentSetting]) {
+    currentSetting = invertDarkModeObj[currentSetting];
+  } else if (currentSetting === null) {
+    currentSetting = invertDarkModeObj[getModeFromCSSMediaQuery()];
+  } else {
+    return;
+  }
+  setLS(darkModeStorageKey, currentSetting);
+  return currentSetting;
+};
+/**
+ * 暗黑模式触发器
+ */
+volantis.dark.toggle=()=>{
+  const mode = toggleCustomDarkMode();
+  applyCustomDarkModeSettings(mode);
+  // 使用 volantis.dark.push 方法传入volantis.dark.toggle回调函数 参见layout/_partial/scripts/global.ejs
+  volantis.dark.method.toggle.start();
+}
+/**
+ * bind event for toggle button
+ */
+
+function bindToggleButton() {
+  var btn= document.querySelectorAll("#wrapper .toggle-mode-btn,#rightmenu-wrapper .toggle-mode-btn")
+  btn.forEach(function (e) {
+    volantis.dom.$(e).on('click',volantis.dark.toggle);
+  })
+}
+applyCustomDarkModeSettings();
+document.addEventListener("DOMContentLoaded", ()=>{
+  volantis.requestAnimationFrame(bindToggleButton)
+});
+
+const darkModelListeners={
+  dark:(mediaQueryList )=>{
+    if(mediaQueryList.matches){
+      volantis.dark.mode = "dark";
+    }
+    volantis.dark.method.toggle.start();
+  },
+  light:(mediaQueryList)=>{
+    if(mediaQueryList.matches){
+      volantis.dark.mode = "light";
+    }
+    volantis.dark.method.toggle.start();
+  }
+}
+window.matchMedia('(prefers-color-scheme: dark)').addListener(darkModelListeners.dark)
+window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListeners.light)
+</script>
+
+
+
+
+<script>
+  function loadIssuesJS() {
+    
+      const sites_api = document.getElementById('sites-api');
+      if (sites_api != undefined && typeof SitesJS === 'undefined') {
+        volantis.js("/js/plugins/tags/sites.js")
+      }
+    
+    
+      const friends_api = document.getElementById('friends-api');
+      if (friends_api != undefined && typeof FriendsJS === 'undefined') {
+        volantis.js("/js/plugins/tags/friends.js")
+      }
+    
+    
+      const contributors_api = document.getElementById('contributors-api');
+      if (contributors_api != undefined && typeof ContributorsJS === 'undefined') {
+        volantis.js("/js/plugins/tags/contributors.js")
+      }
+    
+  };
+  loadIssuesJS()
+</script>
+
+
+
+
+  <script defer src="https://unpkg.com/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+<script>
+  // https://www.npmjs.com/package/vanilla-lazyload
+  // Set the options globally
+  // to make LazyLoad self-initialize
+  window.lazyLoadOptions = {
+    elements_selector: ".lazyload",
+    threshold: 0
+  };
+  // Listen to the initialization event
+  // and get the instance of LazyLoad
+  window.addEventListener(
+    "LazyLoad::Initialized",
+    function (event) {
+      window.lazyLoadInstance = event.detail.instance;
+    },
+    false
+  );
+  document.addEventListener('DOMContentLoaded', function () {
+    lazyLoadInstance.update();
+  });
+</script>
+
+
+
+
+  
+
+<script>
+  window.FPConfig = {
+	delay: 0,
+	ignoreKeywords: ["#"],
+	maxRPS: 6,
+	hoverDelay: 0
+  };
+</script>
+<script defer src="https://unpkg.com/volantis-static@0.0.1660614606622/libs/flying-pages/flying-pages.min.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script defer src="https://npm.onmicrosoft.cn/penndu@16.0.0/bsz.js"></script>
+
+
+<!-- optional -->
+
+  <script>
+  async function loadSearchScript() {
+    
+        
+    
+    return volantis.js("/js/search/hexo.js");
+  }
+
+  function loadSearchService() {
+    loadSearchScript();
+    document.querySelectorAll(".input.u-search-input").forEach((e) => {
+      e.removeEventListener("focus", loadSearchService, false);
+    });
+
+    document.querySelectorAll(".u-search-form").forEach((e) => {
+      e.addEventListener("submit", (event) => {
+        event.preventDefault();
+      }, false);
+    });
+  }
+
+  // 打开并搜索 字符串 s
+  function OpenSearch(s) {
+    if (typeof SearchService === 'undefined')
+      loadSearchScript().then(() => {
+        SearchService.setQueryText(s);
+        SearchService.search();
+      });
+    else {
+      SearchService.setQueryText(s);
+      SearchService.search();
+    }
+  }
+
+  // 访问含有 ?s=xxx  的链接时打开搜索 // 与搜索引擎 structured data 相关: /scripts/helpers/structured-data/lib/config.js
+  if (window.location.search && /^\?s=/g.test(window.location.search)) {
+    let queryText = decodeURI(window.location.search)
+      .replace(/\ /g, "-")
+      .replace(/^\?s=/g, "");
+    OpenSearch(queryText);
+  }
+
+  // 搜索输入框获取焦点时加载搜索
+  document.querySelectorAll(".input.u-search-input").forEach((e) => {
+    e.addEventListener("focus", loadSearchService, false);
+  });
+</script>
+
+
+
+
+
+
+
+  <script>
+
+
+
+  function p_highlightjs_copyCode(){
+    if (!(document.querySelector(".highlight .code pre") ||
+      document.querySelector(".article pre code"))) {
+      return;
+    }
+    VolantisApp.utilCopyCode(".highlight .code pre, .article pre code")
+  }
+  volantis.requestAnimationFrame(p_highlightjs_copyCode)
+
+</script>
+
+
+
+
+
+
+
+
+  <script>
+  let imgs = ["/background/wallhaven-rqddem.jpg","/background/wallhaven-jewjp5_2560x1080.png","/background/wallhaven-6dvy9w.png","/background/wallhaven-xe86w3.png"];
+  let index = -1;
+  let parallaxStep = -1;
+  let parallaxTimer = null;
+  const parallaxDuration = 30000;
+  let parallaxStartedAt = Date.now();
+  const parallaxPreloaded = new Set();
+
+  // Keep the same timeline when navigating between pages in this tab.
+  try {
+    const key = 'volantis-parallax-timeline';
+    const playlist = JSON.stringify(imgs);
+    const saved = JSON.parse(sessionStorage.getItem(key));
+    if (saved && saved.playlist === playlist && saved.duration === parallaxDuration &&
+        Number.isFinite(saved.startedAt) && saved.startedAt <= parallaxStartedAt) {
+      parallaxStartedAt = saved.startedAt;
+    } else {
+      sessionStorage.setItem(key, JSON.stringify({
+        playlist: playlist, duration: parallaxDuration, startedAt: parallaxStartedAt
+      }));
+    }
+  } catch (error) {
+    // Storage can be unavailable; rotation still works on the current page.
+  }
+
+  function schedule_parallax() {
+    clearTimeout(parallaxTimer);
+    parallaxTimer = null;
+    if (imgs.length <= 1) {
+      return;
+    }
+    const elapsed = Math.max(0, Date.now() - parallaxStartedAt);
+    parallaxTimer = setTimeout(function () {
+      parallaxTimer = null;
+      next_parallax();
+      schedule_parallax();
+    }, parallaxDuration - elapsed % parallaxDuration);
+  }
+
+  function parallax(){
+    let ParallaxWindow = document.querySelector("#parallax-window");
+    
+      ParallaxWindow = document.querySelector("html");
+    
+    Parallax.window = ParallaxWindow;
+    Parallax.options.fade = 1500;
+    next_parallax(true);
+    Parallax.init();
+    // Background timers may be throttled: jump to the current slide, never replay.
+    document.addEventListener('visibilitychange', function () {
+      Parallax.finish();
+      next_parallax(true);
+      schedule_parallax();
+    });
+    window.addEventListener('pageshow', function () {
+      Parallax.finish();
+      next_parallax(true);
+      schedule_parallax();
+    });
+    schedule_parallax();
+  }
+
+  function next_parallax(immediate = false) {
+    if (typeof Parallax == "undefined") {
+      return
+    }
+    
+    if (imgs.length>=1) {
+      const step = Math.floor(Math.max(0, Date.now() - parallaxStartedAt) / parallaxDuration);
+      const current = step % imgs.length;
+      const skipped = step > parallaxStep + 1;
+      parallaxStep = step;
+      if (current === index) {
+        return;
+      }
+      index = current;
+      Parallax.options.src = imgs[index];
+      Parallax.start(immediate || document.hidden || skipped);
+      const next = imgs[(index + 1) % imgs.length];
+      if (imgs.length > 1 && !parallaxPreloaded.has(next)) {
+        parallaxPreloaded.add(next);
+        fetch(next).catch(() => {});
+      }
+    }
+  }
+  var runningOnBrowser = typeof window !== "undefined";
+  var isBot = runningOnBrowser && !("onscroll" in window) || typeof navigator !== "undefined" && /(gle|ing|ro|msn)bot|crawl|spider|yand|duckgo/i.test(navigator.userAgent);
+  if (!isBot) {
+    volantis.js('/js/plugins/parallax.js?v=wallpaper-timeline-1').then(()=>{
+      parallax()
+    })
+  }
+</script>
+
+
+
+
+  <script>
+  function load_swiper() {
+    if (!document.querySelectorAll(".swiper-container")[0]) return;
+    volantis.css("https://unpkg.com/swiper@11.1.14/swiper-bundle.min.css");
+    volantis.js("https://unpkg.com/swiper@11.1.14/swiper-bundle.min.js").then(() => {
+      p_swiper();
+    });
+  }
+
+  load_swiper();
+
+  function p_swiper() {
+    volantis.swiper = new Swiper('.swiper-container', {
+      slidesPerView: 'auto',
+      spaceBetween: 8,
+      centeredSlides: true,
+      loop: true,
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+    });
+  }
+
+</script>
+
+
+
+  <script>
+  volantis.css("https://unpkg.com/pace-js@1.2.4/themes/blue/pace-theme-minimal.css");
+  volantis.js("https://unpkg.com/pace-js@1.2.4/pace.min.js").then(() => {
+    Pace.options.restartOnPushState = false;
+    // 阅读进度
+    volantis.scroll.push(() => {
+      Pace.stop();
+      Pace.trigger('start');
+      Pace.bar.update(volantis.scroll.progress() * 100);
+      document.body.className = document.body.className.replaceAll("pace-running ","");
+    },"阅读进度")
+    // todo：配置项开关, 哪些页面添加阅读进度
+  })
+</script>
+
+
+
+        <script>
+  // https://github.com/theme-next/hexo-theme-next/blob/master/layout/_third-party/math/mathjax.swig
+  if (typeof MathJax === 'undefined') {
+    window.MathJax = {
+      loader: {
+        source: {
+          '[tex]/amsCd': '[tex]/amscd',
+          '[tex]/AMScd': '[tex]/amscd'
+        }
+      },
+      tex: {
+        inlineMath: {'[+]': [['$', '$']]},
+        tags: 'ams'
+      },
+      options: {
+        renderActions: {
+          findScript: [10, doc => {
+            document.querySelectorAll('script[type^="math/tex"]').forEach(node => {
+              const display = !!node.type.match(/; *mode=display/);
+              const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display);
+              const text = document.createTextNode('');
+              node.parentNode.replaceChild(text, node);
+              math.start = {node: text, delim: '', n: 0};
+              math.end = {node: text, delim: '', n: 0};
+              doc.math.push(math);
+            });
+          }, '', false],
+          insertedScript: [200, () => {
+            document.querySelectorAll('mjx-container').forEach(node => {
+              let target = node.parentNode;
+              if (target.nodeName.toLowerCase() === 'li') {
+                target.parentNode.classList.add('has-jax');
+              }
+            });
+          }, '', false]
+        }
+      }
+    };
+    (function () {
+      var script = document.createElement('script');
+      script.src = "https://unpkg.com/mathjax@3.2.2/es5/tex-mml-chtml.js";
+      script.defer = true;
+      document.head.appendChild(script);
+    })();
+  } else {
+    // 文章章节标题不能为 “MathJax” ，否则会报错。
+    MathJax.startup.document.state(0);
+    MathJax.texReset();
+    MathJax.typesetPromise();
+  }
+</script>
+
+
+
+
+<script>
+  function listenSidebarTOC() {
+    const navItems = document.querySelectorAll(".toc li");
+    if (!navItems.length) return;
+    const targets = []
+    const sections = Array.from(navItems).forEach((element) => {
+      const link = element.querySelector(".toc-link");
+      const target = document.getElementById(
+        link.getAttribute("href") ? decodeURI(link.getAttribute("href")).replace("#", "") : link.getAttribute("toc-action").split("toc-")[1] // 兼容 hexo-blog-encrypt
+      );
+      targets.push(target)
+      // 解除 a 标签 href 的 锚点定位, a 标签 href 的 锚点定位 会随机启用?? 产生错位???
+      if (link.getAttribute("href")) {
+        link.setAttribute("toc-action", "toc-" + decodeURI(link.getAttribute("href")).replace("#", ""))
+        link.removeAttribute("href")
+      }
+      // 配置 点击 触发新的锚点定位
+      if (target && target.id) {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          // 这里的 addTop 是通过错位使得 toc 自动展开.
+          volantis.scroll.to(target, { addTop: 5, observer: true })
+          // Anchor id
+          history.pushState(null, document.title, "#" + target.id);
+        });
+      }
+      return target;
+    });
+
+    function activateNavByIndex(target) {
+      if (target.classList.contains("active-current")) return;
+
+      document.querySelectorAll(".toc .active").forEach((element) => {
+        element.classList.remove("active", "active-current");
+      });
+      target.classList.add("active", "active-current");
+      let parent = target.parentNode;
+      while (!parent.matches(".toc")) {
+        if (parent.matches("li")) parent.classList.add("active");
+        parent = parent.parentNode;
+      }
+    }
+
+    // 方案一：
+    volantis.activateNavIndex = 0
+    activateNavByIndex(navItems[volantis.activateNavIndex])
+    if (targets[0]) {
+      volantis.scroll.push(() => {
+        if (targets[0].getBoundingClientRect().top >= 0) {
+          volantis.activateNavIndex = 0
+        } else if (targets[targets.length - 1].getBoundingClientRect().top < 0) {
+          volantis.activateNavIndex = targets.length - 1
+        } else {
+          for (let index = 0; index < targets.length; index++) {
+            const target0 = targets[index];
+            const target1 = targets[(index + 1) % targets.length];
+            if (target0.getBoundingClientRect().top < 0 && target1.getBoundingClientRect().top >= 0) {
+              volantis.activateNavIndex = index
+              break;
+            }
+          }
+        }
+        activateNavByIndex(navItems[volantis.activateNavIndex])
+      })
+    }
+
+    // 方案二：
+    // IntersectionObserver 不是完美精确到像素级别 也不是低延时性的
+    // function findIndex(entries) {
+    //   let index = 0;
+    //   let entry = entries[index];
+    //   if (entry.boundingClientRect.top > 0) {
+    //     index = sections.indexOf(entry.target);
+    //     return index === 0 ? 0 : index - 1;
+    //   }
+    //   for (; index < entries.length; index++) {
+    //     if (entries[index].boundingClientRect.top <= 0) {
+    //       entry = entries[index];
+    //     } else {
+    //       return sections.indexOf(entry.target);
+    //     }
+    //   }
+    //   return sections.indexOf(entry.target);
+    // }
+    // function createIntersectionObserver(marginTop) {
+    //   marginTop = Math.floor(marginTop + 10000);
+    //   let intersectionObserver = new IntersectionObserver(
+    //     (entries, observe) => {
+    //       let scrollHeight = document.documentElement.scrollHeight;
+    //       if (scrollHeight > marginTop) {
+    //         observe.disconnect();
+    //         createIntersectionObserver(scrollHeight);
+    //         return;
+    //       }
+    //       let index = findIndex(entries);
+    //       activateNavByIndex(navItems[index]);
+    //     }, {
+    //       rootMargin: marginTop + "px 0px -100% 0px",
+    //       threshold: 0,
+    //     }
+    //   );
+    //   sections.forEach((element) => {
+    //     element && intersectionObserver.observe(element);
+    //   });
+    // }
+    // createIntersectionObserver(document.documentElement.scrollHeight);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    volantis.requestAnimationFrame(listenSidebarTOC)
+  });
+</script>
+
+
+
+
+
+<script>
+  document.onreadystatechange = function () {
+    if (document.readyState == 'complete') {
+      // 页面加载完毕 样式加载失败，或是当前网速慢，或是开启了省流模式
+      const { saveData, effectiveType } = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {}
+      if (getComputedStyle(document.querySelector("#safearea"), null)["display"] == "none" || saveData || /2g/.test(effectiveType)) {
+        document.querySelectorAll(".reveal").forEach(function (e) {
+          e.style["opacity"] = "1";
+        });
+        document.querySelector("#safearea").style["display"] = "block";
+      }
+    }
+  }
+</script>
+
+
+  <script type="application/ld+json">[{"@context":"https://schema.org.cn","@type":"Organization","name":"Hexo","url":"https://archerui.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},{"@context":"https://schema.org.cn","@type":"Person","name":null,"image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://archerui.github.io/","sameAs":["https://github.com/volantis-x"],"description":"hi"},{"@context":"https://schema.org.cn","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://archerui.github.io/","name":"Hexo"}},{"@type":"ListItem","position":2,"item":{"@id":"https://archerui.github.io/categories/AI/","name":"AI"}},{"@type":"ListItem","position":3,"item":{"@id":"https://archerui.github.io/2026/03/31/AI/大语言模型-Large-Language-Model/","name":"大语言模型 Large Language Model"}}]},{"@context":"https://schema.org.cn","@type":"WebSite","name":"Hexo","url":"https://archerui.github.io/","keywords":null,"description":"hi","author":{"@type":"Person","name":null,"image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://archerui.github.io/","description":"hi"},"publisher":{"@type":"Organization","name":"Hexo","url":"https://archerui.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"potentialAction":{"@type":"SearchAction","name":"Site Search","target":{"@type":"EntryPoint","urlTemplate":"https://archerui.github.io?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"https://schema.org.cn","@type":"BlogPosting","headline":"大语言模型 Large Language Model","description":"大语言模型相关笔记","inLanguage":"en","mainEntityOfPage":{"@type":"WebPage","@id":"https://archerui.github.io/2026/03/31/AI/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B-Large-Language-Model/"},"author":{"@type":"Person","name":null,"image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://archerui.github.io/"},"publisher":{"@type":"Organization","name":"Hexo","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"url":"https://archerui.github.io/2026/03/31/AI/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B-Large-Language-Model/","wordCount":9,"datePublished":"2026-03-30T22:45:46.000Z","dateModified":"2026-12-18T19:26:21.370Z","articleSection":"AI","keywords":"大语言模型,Large Language Model","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}}]</script>
+
+
+
+
+    </div>
+    
+    <script>
+      (function() {
+        // 定义修复核心逻辑
+        function checkAndFixTOC() {
+          var tocDiv = document.getElementById('toc-div');
+          
+          if (tocDiv) {
+            // 1. 检查 TOC 里面是不是真的有内容（防止把空目录显示出来）
+            var tocList = tocDiv.querySelector('ol.toc');
+            var hasContent = tocList && tocList.children.length > 0;
+            
+            // 2. 如果有内容，但被隐藏了 (display: none)，则强制显示
+            // 这里检查内联样式 style.display，因为它优先级最高
+            if (hasContent && tocDiv.style.display === 'none') {
+              console.log('Volantis Fix: 检测到目录被误杀，正在强制复活...');
+              
+              // 使用 cssText 赋予最高优先级 !important
+              tocDiv.style.cssText = "display: block !important; opacity: 1 !important; visibility: visible !important;";
+              
+              // 3. 告诉主题重新计算布局（防止侧边栏塌陷）
+              window.dispatchEvent(new Event('resize'));
+              window.dispatchEvent(new Event('scroll'));
+              
+              // 4. 重启目录高亮监听
+              if (typeof listenSidebarTOC === 'function') {
+                listenSidebarTOC();
+              }
+            }
+          }
+        }
+
+        // 策略 A: 监听解密事件 (依然保留，作为第一道防线)
+        window.addEventListener('hexo-blog-encrypt:success', function() {
+          checkAndFixTOC();
+          setTimeout(checkAndFixTOC, 200); // 补刀
+        });
+
+        // 策略 B: 暴力轮询 (每 1 秒检查一次，作为终极防线)
+        // 只要你在当前页面，这个定时器就会一直巡逻，确保目录不会莫名其妙消失
+        setInterval(checkAndFixTOC, 1000);
+        
+      })();
+    </script>
+    </body>
+</html>
